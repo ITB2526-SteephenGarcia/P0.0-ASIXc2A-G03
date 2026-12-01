@@ -1,104 +1,67 @@
 # Requisitos de acceso
 
-Para utilizar los servicios del proyecto no es necesario instalar software especializado.
+## Red
 
-## 1. Equipo conectado a la Intranet
-
-El equipo debe estar conectado a:
+El cliente debe pertenecer a la Intranet:
 
 ```text
 192.168.20.0/24
 ```
 
-Los clientes utilizados en el proyecto son Windows y Linux.
-
-R-NCC actúa como gateway:
+Gateway y DNS:
 
 ```text
 192.168.20.1
 ```
 
-## 2. Configuración de red
+## Navegador
 
-El cliente debe disponer de:
+Firefox, Chrome o Edge actualizado.
 
-- dirección IP válida
-- gateway correcto
-- servidor DNS
-- conectividad con R-NCC
+## Aplicación
 
-R-NCC proporciona DHCP a los clientes.
-
-Durante las pruebas, Windows recibió:
+URL recomendada:
 
 ```text
-IP:      192.168.20.100
-Gateway: 192.168.20.1
-DNS:     192.168.20.1
+https://w-ncc.asix3jyt.local/
 ```
 
-La dirección exacta del cliente puede variar.
+El acceso HTTP se redirige automáticamente a HTTPS.
 
-## 3. Navegador
+## Certificado
 
-Se puede utilizar un navegador moderno como Firefox, Chrome o Edge.
+El cliente del laboratorio debe confiar en:
 
-## 4. Credenciales
+```text
+ASIX G03 Internal CA
+```
 
-La aplicación requiere usuario y contraseña.
+Solo se instala el certificado público de la CA. Nunca una clave privada.
 
-Los roles disponibles son:
+## Credenciales
+
+La aplicación usa los roles:
 
 ```text
 lector
 admin
 ```
 
-Los permisos dependen del rol asignado.
+Las credenciales reales no se documentan en GitHub.
 
-## 5. Dirección de la aplicación
-
-Por IP:
+## FTP
 
 ```text
-http://192.168.10.10/
-```
-
-Por DNS:
-
-```text
-http://w-ncc.asix3jyt.local/
-```
-
-## 6. FTP
-
-Servidor:
-
-```text
-192.168.10.20
-```
-
-Nombre DNS:
-
-```text
+192.168.10.20:21
 f-ncc.asix3jyt.local
 ```
 
-Puerto:
-
-```text
-21/TCP
-```
-
-Consulta [Manual FTP](./Manual_FTP.md) para utilizar el servicio.
-
 ## Checklist
 
-- [ ] estoy conectado a la Intranet
-- [ ] tengo una IP válida
-- [ ] utilizo R-NCC como gateway
-- [ ] tengo navegador
-- [ ] conozco la dirección de la aplicación
-- [ ] tengo credenciales válidas
-
-Si se cumplen estos puntos, continúa con el [Manual de uso](./Manual_Uso.md).
+- [ ] IP válida de Intranet
+- [ ] gateway 192.168.20.1
+- [ ] DNS 192.168.20.1
+- [ ] resolución de w-ncc.asix3jyt.local
+- [ ] acceso TCP 443
+- [ ] CA interna confiada
+- [ ] credenciales válidas
