@@ -1,133 +1,91 @@
 # Instalación y preparación del cliente
 
-## 1. Objetivo
+## Objetivo
 
-Este documento explica cómo preparar un equipo cliente para utilizar los servicios del proyecto **P.0-ASIXc2A-G03**.
+Preparar un cliente de Intranet para acceder de forma segura a los servicios.
 
-No es necesario instalar software especializado para acceder a la aplicación web.
+## Windows
 
-## 2. Requisitos previos
-
-El equipo debe:
-
-- estar conectado a la Intranet
-- disponer de un navegador moderno
-- poder obtener configuración de red
-- disponer de credenciales válidas
-
-Red:
+Configuración esperada:
 
 ```text
-192.168.20.0/24
+IP:      192.168.20.0/24
+Gateway: 192.168.20.1
+DNS:     192.168.20.1
 ```
 
-Gateway y DNS:
+Durante las pruebas Windows utilizó `192.168.20.100`.
+
+Comprobar:
+
+```powershell
+ipconfig /all
+Get-DnsClientServerAddress -AddressFamily IPv4
+nslookup w-ncc.asix3jyt.local
+Test-NetConnection 192.168.10.10 -Port 443
+```
+
+Resultado esperado de DNS:
+
+```text
+w-ncc.asix3jyt.local -> 192.168.10.10
+```
+
+## Linux
+
+Dirección utilizada:
+
+```text
+192.168.20.20/24
+```
+
+Gateway:
 
 ```text
 192.168.20.1
 ```
 
-## 3. Preparación de Windows
-
-La interfaz de la Intranet debe obtener automáticamente dirección IP, gateway y DNS mediante DHCP.
-
-Comprobación:
-
-```powershell
-ipconfig /all
-```
-
-Durante las pruebas se obtuvo:
-
-```text
-IP:      192.168.20.100
-Gateway: 192.168.20.1
-DNS:     192.168.20.1
-```
-
-La dirección IP puede variar.
-
-📸 **CAPTURA RECOMENDADA:** `ipconfig /all`.
-
-## 4. Preparación de Linux
-
-El cliente Linux debe tener una dirección dentro de:
-
-```text
-192.168.20.0/24
-```
-
-y utilizar R-NCC como gateway.
+Comprobaciones:
 
 ```bash
 ip a
 ip route
-```
-
-> ⚠️ La validación final del cliente Linux queda pendiente de repetirse y documentarse con evidencias actuales.
-
-## 5. Navegador
-
-Se puede utilizar Firefox, Chrome o Edge.
-
-## 6. Acceso a la aplicación
-
-```text
-http://192.168.10.10/
-http://w-ncc.asix3jyt.local/
-```
-
-## 7. Comprobaciones iniciales
-
-### Windows
-
-```powershell
 ping 192.168.20.1
-Test-NetConnection 192.168.10.10 -Port 80
 nslookup w-ncc.asix3jyt.local
 ```
 
-### Linux
+## HTTPS
 
-```bash
-ping 192.168.20.1
-curl http://192.168.10.10/
-nslookup w-ncc.asix3jyt.local
-```
-
-## 8. Credenciales
-
-La aplicación utiliza los roles:
+URL:
 
 ```text
-lector
-admin
+https://w-ncc.asix3jyt.local/
 ```
 
-Las contraseñas reales no deben publicarse en la documentación.
+El certificado está firmado por la CA interna del proyecto. En Windows se instala el certificado público de `ASIX G03 Internal CA` en el almacén de raíces de confianza.
 
-## 9. FTP
+No distribuir la clave privada de la CA.
+
+## Acceso
+
+Una vez preparado el cliente:
+
+```text
+https://w-ncc.asix3jyt.local/
+```
+
+## FTP
 
 ```powershell
 ftp 192.168.10.20
 ```
 
-Consulta [Manual FTP](./Manual_FTP.md).
+## Checklist
 
-## 10. Checklist
-
-- [ ] el cliente tiene una IP válida de la Intranet
-- [ ] utiliza R-NCC como gateway
-- [ ] utiliza R-NCC como DNS
-- [ ] puede comunicarse con R-NCC
-- [ ] puede abrir W-NCC
-- [ ] puede resolver el nombre de W-NCC
-- [ ] puede iniciar sesión
-
-## 11. Problemas
-
-Consulta [Problemas frecuentes](./Problemas_Frecuentes.md).
-
-## 12. Conclusión
-
-La preparación del cliente consiste en integrarlo correctamente en la Intranet y comprobar que puede utilizar los servicios autorizados.
+- [ ] dirección de Intranet
+- [ ] gateway R-NCC
+- [ ] DNS R-NCC
+- [ ] nombre W-NCC resuelve
+- [ ] puerto 443 accesible
+- [ ] certificado confiado
+- [ ] login de aplicación funciona
