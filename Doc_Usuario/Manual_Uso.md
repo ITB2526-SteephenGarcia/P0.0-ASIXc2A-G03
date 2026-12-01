@@ -1,167 +1,107 @@
 # Manual de uso
 
-Este documento explica cómo utilizar la aplicación web del proyecto **P.0-ASIXc2A-G03**.
+## 1. Acceso
 
-## 1. Acceso a la aplicación
-
-Desde un equipo conectado a la Intranet, abre un navegador y accede a:
+La aplicación se utiliza desde la Intranet mediante:
 
 ```text
-http://192.168.10.10/
+https://w-ncc.asix3jyt.local/
 ```
 
-También se puede utilizar el nombre DNS interno:
+El acceso por HTTP se redirige automáticamente a HTTPS.
 
-```text
-http://w-ncc.asix3jyt.local/
-```
-
-📸 **CAPTURA RECOMENDADA:** pantalla inicial o login de la aplicación.
+El equipo debe utilizar R-NCC (`192.168.20.1`) como gateway y DNS.
 
 ## 2. Inicio de sesión
 
-La aplicación requiere autenticación.
+Introduce usuario y contraseña. La aplicación crea una sesión si las credenciales son válidas.
 
-Introduce:
-
-- nombre de usuario
-- contraseña
-
-Si las credenciales son correctas, se crea una sesión y se accede al listado de equipamientos.
-
-## 3. Roles
-
-Existen dos roles:
+Roles:
 
 ```text
 lector
 admin
 ```
 
-### Usuario lector
+## 3. Lector
 
 Puede:
 
-- iniciar sesión
-- consultar equipamientos
-- navegar por las páginas
-- cerrar sesión
+- consultar equipamientos;
+- usar paginación;
+- consultar el estado general permitido;
+- cerrar sesión.
 
 No puede crear, editar ni eliminar.
 
-### Usuario administrador
+## 4. Administrador
 
-Puede:
+Puede además:
 
-- consultar equipamientos
-- crear registros
-- editar registros
-- eliminar registros
-- cerrar sesión
+- crear;
+- editar;
+- eliminar;
+- consultar auditoría;
+- consultar información técnica avanzada de monitorización.
 
-📸 **CAPTURA RECOMENDADA:** comparar la vista del lector con la vista del administrador.
+## 5. Dashboard
 
-## 4. Consulta de equipamientos
+Muestra:
 
-Después del login se muestra el listado de equipamientos almacenados en la base de datos.
+- equipamientos únicos;
+- filas MySQL;
+- usuario;
+- backend;
+- estado rápido de máquinas.
 
-La tabla original contiene **889 filas**. La aplicación agrupa resultados por `register_id`, por lo que el número de equipamientos mostrados en la web es inferior al número de filas originales.
+## 6. Equipamientos
 
-La página utiliza paginación y muestra aproximadamente **25 elementos por página**.
+La base contiene 889 filas y aproximadamente 622 `register_id` distintos. La interfaz muestra una vista compacta y paginada.
 
-## 5. Crear un equipamiento
+## 7. CRUD
 
-Solo el administrador puede crear registros.
+Las operaciones de escritura requieren rol admin.
 
-Pasos:
+La aplicación protege también las URLs del servidor. Un lector que intente acceder directamente a una ruta administrativa recibe HTTP 403.
 
-1. iniciar sesión como administrador
-2. pulsar la opción para añadir un equipamiento
-3. completar el formulario
-4. revisar los datos
-5. guardar
+## 8. Monitorización
 
-El formulario utiliza listas desplegables en algunos campos para reducir errores de escritura.
+La pantalla de monitorización muestra:
 
-## 6. Editar un equipamiento
+- máquinas ONLINE/OFFLINE;
+- latencia;
+- DNS 53;
+- HTTPS 443;
+- MySQL 3306;
+- FTP 21;
+- incidencias activas y resueltas.
 
-Solo el administrador puede modificar registros.
+La información se actualiza automáticamente.
 
-Pasos:
+El administrador puede ver además el motor y las últimas muestras técnicas.
 
-1. localizar el equipamiento
-2. pulsar `Editar`
-3. modificar los campos necesarios
-4. guardar los cambios
+## 9. Auditoría
 
-Durante las pruebas se obtuvo el mensaje:
+Solo el administrador accede a la vista de auditoría. Puede consultar eventos de login y operaciones CRUD.
 
-```text
-Equipamiento modificado correctamente.
-```
+## 10. Logout
 
-## 7. Eliminar un equipamiento
+Utiliza la opción **Cerrar sesión**. Después no se puede volver a páginas protegidas sin autenticarse.
 
-Solo el administrador puede eliminar registros.
+## 11. HTTPS y certificado
 
-La aplicación muestra una confirmación antes de realizar la operación.
+En los clientes del laboratorio se instala la CA interna del proyecto para confiar en el certificado.
 
-## 8. Protección de acceso
+Si aparece un error de certificado, no se debe ignorar permanentemente: comunicarlo al administrador.
 
-Ocultar los botones no es la única medida de seguridad.
+## 12. Buenas prácticas
 
-Si un lector intenta acceder directamente a una ruta administrativa, la aplicación responde:
+- no compartir credenciales;
+- cerrar sesión;
+- no usar una cuenta admin para tareas innecesarias;
+- revisar los datos antes de modificar;
+- informar de alertas o errores.
 
-```text
-Acceso denegado. Se requieren permisos de administrador.
-```
+## 13. Problemas
 
-con código:
-
-```text
-HTTP 403
-```
-
-📸 **CAPTURA RECOMENDADA:** error 403 utilizando el usuario lector.
-
-## 9. Cerrar sesión
-
-Cuando termines de utilizar la aplicación, usa la opción de logout.
-
-La aplicación dispone de:
-
-```text
-/logout.php
-```
-
-Después de cerrar sesión será necesario autenticarse de nuevo para acceder a las páginas protegidas.
-
-## 10. Buenas prácticas
-
-- no compartir las credenciales
-- cerrar sesión al terminar
-- revisar los datos antes de guardar cambios
-- comprobar el registro antes de eliminarlo
-- utilizar una cuenta administrativa solo cuando sea necesario
-
-## 11. Problemas
-
-Si el acceso por nombre DNS falla, prueba temporalmente:
-
-```text
-http://192.168.10.10/
-```
-
-Si por IP funciona pero por nombre no, puede existir un problema DNS.
-
-Para más casos consulta [Problemas frecuentes](./Problemas_Frecuentes.md).
-
-## Evidencias pendientes
-
-📸 login  
-📸 vista lector  
-📸 vista administrador  
-📸 formulario de creación  
-📸 modificación correcta  
-📸 confirmación de eliminación  
-📸 error HTTP 403
+Consulta [Problemas frecuentes](./Problemas_Frecuentes.md).
