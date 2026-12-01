@@ -1,112 +1,110 @@
 # Juego de pruebas — P.0-ASIXc2A-G03
 
 **Equipo:** ASIXc2A-G03 · **Integrantes:** Taylor Uriña y Steephen Garcia  
-**Fecha:** 25/11/2026 · **Versión:** 1.0 · **Entorno:** IsardVDI
+**Entorno:** IsardVDI · **Revisión:** 01/12/2026
 
-## 1. Objetivo
+## Objetivo
 
-Este documento define un conjunto de pruebas funcionales y técnicas para verificar la infraestructura multicapa, los servicios de red, los servidores, los clientes y la aplicación web.
+Validar red, servicios, aplicación, seguridad, auditoría, HTTPS y monitorización. Un resultado esperado no equivale a una prueba ejecutada: la evidencia real debe conservarse aparte y no incluir secretos.
 
-**Importante:** es un plan y registro de pruebas. Un resultado esperado no demuestra que la prueba se haya ejecutado. Solo se marcará como superada cuando se complete la ejecución y se adjunte evidencia real.
-
-## 2. Arquitectura de referencia
+## Arquitectura
 
 | Elemento | Dirección / función |
 |---|---|
-| R-NCC Intranet | 192.168.20.1/24 |
-| R-NCC DMZ | 192.168.10.1/24 |
-| W-NCC DMZ | 192.168.10.10/24 — NGINX/PHP |
-| W-NCC Backend | 192.168.30.1/24 |
-| B-NCC | 192.168.30.10/24 — MySQL 8 |
-| F-NCC | 192.168.10.20/24 — FTP |
-| Intranet | 192.168.20.0/24 |
-| DNS interno | asix3jyt.local |
-| Base de datos | equipaments — 889 filas documentadas |
+| R-NCC Intranet | 192.168.20.1 |
+| R-NCC DMZ | 192.168.10.1 |
+| W-NCC DMZ | 192.168.10.10 |
+| W-NCC Backend | 192.168.30.1 |
+| B-NCC | 192.168.30.10 |
+| F-NCC | 192.168.10.20 |
+| Windows | 192.168.20.100 |
+| Linux | 192.168.20.20 |
+| DNS | asix3jyt.local |
+| Web | HTTPS 443 |
+| MySQL | 3306 |
+| FTP | 21 |
 
-## 3. Estados
+## Casos
 
-- **Documentada:** un documento o sprint afirma que se realizó.
-- **Pendiente de evidencia:** ejecución descrita, falta adjuntar captura/log.
-- **Pendiente de ejecución:** no consta ejecución confirmada.
-- **No superada:** ejecutada y resultado distinto del esperado.
+| ID | Área | Procedimiento resumido | Resultado esperado |
+|---|---|---|---|
+| PT-001 | R-NCC interfaces | `ip a` | 192.168.20.1 y 192.168.10.1 |
+| PT-002 | Routing | `ip route` | rutas conectadas correctas |
+| PT-003 | Forwarding | `sysctl net.ipv4.ip_forward` | valor 1 |
+| PT-004 | DHCP | estado de `isc-dhcp-server` | active/enabled |
+| PT-005 | DHCP Windows | renovar y `ipconfig /all` | Intranet + GW/DNS 192.168.20.1 |
+| PT-006 | DNS | estado BIND9 | active/enabled |
+| PT-007 | DNS cliente | `nslookup w-ncc.asix3jyt.local` | 192.168.10.10 |
+| PT-008 | NAT | tráfico exterior + contadores | MASQUERADE aumenta |
+| PT-009 | Firewall | `ufw status numbered` | reglas coherentes |
+| PT-010 | MySQL negativa | origen no autorizado a 3306 | conexión rechazada |
+| PT-011 | W-NCC servicios | NGINX/PHP-FPM | activos |
+| PT-012 | HTTP→HTTPS | abrir `http://w-ncc...` | redirect 301 a HTTPS |
+| PT-013 | HTTPS | abrir `https://w-ncc...` | login sin aviso en cliente confiado |
+| PT-014 | TLS | revisar NGINX | TLS 1.2/1.3 |
+| PT-015 | Lector | login y listado | consulta sin CRUD |
+| PT-016 | Permisos | URL admin con lector | HTTP 403 |
+| PT-017 | Admin | login | CRUD visible |
+| PT-018 | CRUD | crear/editar/eliminar temporal | ciclo completo |
+| PT-019 | Logout | cerrar sesión | ruta protegida exige login |
+| PT-020 | MySQL integración | W-NCC→B-NCC | conexión y 889 filas |
+| PT-021 | MySQL listener | `ss` en B-NCC | 192.168.30.10:3306 |
+| PT-022 | FTP puerto | Windows→F-NCC:21 | conexión cuando servicio activo |
+| PT-023 | FTP transferencia | `ls/get/put` | operaciones correctas |
+| PT-024 | Linux | red/DNS/HTTPS/FTP | acceso autorizado |
+| PT-025 | Auditoría login | login correcto/incorrecto | eventos en `audit_log` |
+| PT-026 | Auditoría CRUD | UPDATE temporal | before/after y cambios |
+| PT-027 | Monitor timer | `systemctl status asix-monitor.timer` | activo, ciclo 5 s |
+| PT-028 | SERVICE_DOWN | detener `inetd` en F-NCC | F-NCC ONLINE + FTP no disponible |
+| PT-029 | Incidencia | mantener FTP caído 2 checks | OPEN + alerta |
+| PT-030 | Recuperación | iniciar `inetd` | RESOLVED tras 2 OK |
+| PT-031 | Email | caída y recuperación controladas | email solo en transiciones |
+| PT-032 | Histórico | observar panel admin | heartbeat/contexto, no cada check indefinidamente |
+| PT-033 | HTTPS monitor | panel | W-NCC HTTPS (443) disponible |
+| PT-034 | DNS Windows | resolver con 192.168.20.1 | W-NCC→192.168.10.10 |
 
-No incluir contraseñas, hashes, tokens ni datos sensibles en las evidencias.
+## Prueba controlada de monitorización
 
-## 4. Casos de prueba
+Para FTP:
 
-| ID | Área y tipo | Procedimiento | Resultado esperado | Estado documental inicial |
-|---|---|---|---|---|
-| PT-001 | R-NCC · Positiva | Ejecutar `ip a`. | Interfaces con 192.168.20.1/24 y 192.168.10.1/24. | Pendiente de evidencia |
-| PT-002 | Routing · Positiva | Ejecutar `ip route`. | Rutas conectadas a 192.168.10.0/24 y 192.168.20.0/24 y ruta por defecto exterior. | Pendiente de evidencia |
-| PT-003 | Forwarding · Positiva | Ejecutar `sysctl net.ipv4.ip_forward`. | `net.ipv4.ip_forward = 1`. | Pendiente de evidencia |
-| PT-004 | DHCP · Positiva | En R-NCC: `sudo systemctl status isc-dhcp-server` y `sudo systemctl is-enabled isc-dhcp-server`. | Servicio active (running) y enabled. | Pendiente de evidencia |
-| PT-005 | DHCP Windows · Integración | En PowerShell: `ipconfig /release`, `ipconfig /renew`, `ipconfig /all`. | IP 192.168.20.0/24, gateway y DNS 192.168.20.1. La IP 192.168.20.100 consta en una prueba anterior, pero puede variar. | Documentada en Sprint 2; adjuntar captura |
-| PT-006 | DNS · Positiva | En R-NCC: `sudo systemctl status bind9` y `sudo systemctl is-enabled bind9`. | BIND9 active (running) y enabled. | Pendiente de evidencia |
-| PT-007 | DNS · Integración | Desde un cliente: `nslookup w-ncc.asix3jyt.local` y `nslookup f-ncc.asix3jyt.local`. | W-NCC → 192.168.10.10; F-NCC → 192.168.10.20. | Descrita en documentación; adjuntar captura |
-| PT-008 | NAT · Integración | Comprobar gateway del cliente; ejecutar `ping 8.8.8.8`; en R-NCC consultar `sudo iptables -t nat -L POSTROUTING -n -v` antes/después. | Salida a Internet y aumento de contadores MASQUERADE para 192.168.20.0/24. ICMP puede estar filtrado; documentar alternativa si procede. | Validada en Sprint 2; adjuntar evidencia |
-| PT-009 | Firewall · Positiva | En R-NCC y B-NCC: `sudo ufw status verbose`. | UFW activo y reglas coherentes con Seguridad-Firewall.md. | Pendiente de evidencia |
-| PT-010 | MySQL · Negativa | Desde Windows probar `Test-NetConnection 192.168.30.10 -Port 3306`, si existe ruta de prueba. | No se establece conexión. Distinguir bloqueo por falta de ruta de bloqueo por firewall. | Pendiente de ejecución/evidencia |
-| PT-011 | W-NCC · Positiva | Ejecutar `sudo nginx -t`, `sudo systemctl status nginx` y `sudo systemctl status php8.1-fpm`. | Sintaxis correcta y servicios activos. | Pendiente de evidencia |
-| PT-012 | Web · Integración | Desde Intranet abrir `http://192.168.10.10/` y `http://w-ncc.asix3jyt.local/`. | Se muestra la aplicación/login y funciona la resolución por nombre. | Funcionalidad descrita; adjuntar captura |
-| PT-013 | Login lector · Positiva | Iniciar sesión con cuenta de rol lector y consultar listado/paginación. | Puede consultar, sin acciones administrativas. | Documentada en Sprint 2; adjuntar captura |
-| PT-014 | Permisos · Negativa | Con sesión de lector, introducir directamente una URL administrativa. | HTTP 403 y mensaje de acceso denegado. | Documentada en Sprint 2; adjuntar captura |
-| PT-015 | Login admin · Positiva | Iniciar sesión con cuenta admin y abrir funciones CRUD. | Acciones de crear, editar y eliminar disponibles. | Documentada en Sprint 2; adjuntar captura |
-| PT-016 | CRUD · Integración | Con admin y un registro temporal autorizado: crear, consultar, editar y eliminar ese registro. | Las cuatro operaciones funcionan. No borrar ni alterar equipamientos reales. | Creación/modificación descritas; completar evidencia del ciclo |
-| PT-017 | Sesión · Positiva | Cerrar sesión y volver a una URL protegida/recargar. | La aplicación solicita autenticación de nuevo. | Pendiente de ejecución |
-| PT-018 | MySQL · Integración | Desde W-NCC: `mysql -h 192.168.30.10 -u bchecker -p`; luego `USE equipaments;` y `SELECT COUNT(*) FROM equipaments;`. | Conexión correcta y 889 filas. | Documentada; adjuntar captura |
-| PT-019 | MySQL · Negativa | Intentar conexión desde un origen distinto de 192.168.30.1 con cuenta restringida a W-NCC. | MySQL rechaza el origen; se documentó ERROR 1130 en una prueba anterior. | Documentada; adjuntar captura |
-| PT-020 | MySQL · Positiva | En B-NCC: `sudo ss -lntp \| grep 3306`. | Listener en 192.168.30.10:3306. | Pendiente de evidencia |
-| PT-021 | FTP · Integración | En Windows: `Test-NetConnection 192.168.10.20 -Port 21`. | `TcpTestSucceeded : True`. | Documentada; adjuntar captura |
-| PT-022 | FTP · Integración | Conectar con `ftp 192.168.10.20`; ejecutar `ls`, `get prueba_ftp.txt`, `put subida_windows.txt` y `bye`. | Login, listado, descarga y subida correctos. | Documentada; adjuntar capturas sin contraseña |
-| PT-023 | Cliente Linux · Integración | Ejecutar `ip a`, `ip route`, `ping 192.168.20.1`, `nslookup w-ncc.asix3jyt.local`, `curl http://w-ncc.asix3jyt.local` y `nc -zv 192.168.10.20 21`. | IP de Intranet, gateway R-NCC, DNS, HTTP y FTP accesibles. | Validación final pendiente según README |
+```bash
+sudo systemctl stop inetd
+sudo ss -lntp | grep :21
+```
 
-## 5. Registro de ejecución
+Esperar dos comprobaciones. Después:
 
-Completar una fila por ejecución. No marcar como superada sin resultado real y evidencia.
+```bash
+sudo systemctl start inetd
+```
 
-| ID | Fecha | Ejecutor | Resultado real | Estado final | Evidencia/incidencia |
-|---|---|---|---|---|---|
-| PT-001 a PT-023 | | | | Pendiente | |
+La prueba debe comprobar diferencia entre máquina y servicio, creación de incidencia y recuperación.
 
-## 6. Criterios de aceptación
+## Evidencias
 
-1. Ejecutar todos los casos aplicables.
-2. Registrar resultado real, estado y evidencia.
-3. Las pruebas negativas deben demostrar que los accesos no autorizados se rechazan.
-4. Relacionar los fallos con una incidencia y repetir la prueba tras corregirlos.
-5. Identificar capturas/logs con el ID correspondiente.
-6. Completar la validación del cliente Linux o documentar la limitación.
-7. No publicar credenciales ni secretos.
+No publicar:
 
-Una prueba solo se considera superada si el resultado real coincide con el esperado y existe evidencia.
+- passwords;
+- App Password SMTP;
+- claves privadas;
+- dumps reales;
+- hashes sensibles.
 
-## 7. Organización de evidencias
+Nombrar evidencias por ID, por ejemplo:
 
-Crear `Doc_Proceso_Proyecto/Evidencias_Pruebas/` y guardar capturas reales con nombres como:
+```text
+PT-013_HTTPS-candado.png
+PT-016_Lector-403.png
+PT-028_FTP-service-down.png
+PT-030_FTP-recovered.png
+PT-033_Monitor-HTTPS443.png
+```
 
-- `PT-001_R-NCC-interfaces.png`
-- `PT-005_DHCP-Windows.png`
-- `PT-007_DNS-cliente.png`
-- `PT-008_NAT.png`
-- `PT-014_Lector-HTTP403.png`
-- `PT-018_MySQL-W-NCC.png`
-- `PT-019_MySQL-rechazo.png`
-- `PT-022_FTP-transferencias.png`
-- `PT-023_Cliente-Linux/`
+## Criterios de aceptación
 
-## 8. Documentación relacionada
-
-- [README](../README.md)
-- [Arquitectura](../Doc_Administrador/Arquitectura.md)
-- [R-NCC](../Doc_Administrador/R-NCC.md)
-- [W-NCC](../Doc_Administrador/W-NCC.md)
-- [B-NCC](../Doc_Administrador/B-NCC.md)
-- [F-NCC](../Doc_Administrador/F-NCC.md)
-- [Seguridad y firewall](../Doc_Administrador/Seguridad-Firewall.md)
-- [Servicios](../Doc_Administrador/Servicios.md)
-- [Cliente Windows](../Doc_Administrador/Cliente_Windows.md)
-- [Cliente Linux](../Doc_Administrador/Cliente_Linux.md)
-- [Manual de uso](../Doc_Usuario/Manual_Uso.md)
-- [Manual FTP](../Doc_Usuario/Manual_FTP.md)
-- [Incidencias](../Doc_Administrador/Incidencias.md)
-- [Sprint 2 — 23/11/2026](./Sprint.2_23_11_26.md)
+1. Resultado real coincide con esperado.
+2. Existe captura/log identificable.
+3. Los fallos se relacionan con una incidencia o corrección.
+4. Las pruebas destructivas usan datos temporales.
+5. No se exponen secretos.
+6. Backups no se marcarán como probados hasta disponer de implementación y restore real.
