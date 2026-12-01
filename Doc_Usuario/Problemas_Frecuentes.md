@@ -1,109 +1,99 @@
 # Problemas frecuentes
 
-Antes de avisar al administrador, se pueden realizar algunas comprobaciones sencillas.
-
-## 1. La web no carga
-
-Prueba:
-
-```text
-http://192.168.10.10/
-```
-
-Si tampoco funciona, comprueba que el equipo siga conectado a la red.
-
-Si el problema continúa, contacta con el administrador.
-
-## 2. La IP funciona pero el nombre no
-
-Si funciona:
-
-```text
-http://192.168.10.10/
-```
-
-pero no funciona:
-
-```text
-http://w-ncc.asix3jyt.local/
-```
-
-probablemente existe un problema de resolución DNS.
-
-## 3. El login no funciona
+## La web no carga
 
 Comprueba:
 
-- nombre de usuario
-- contraseña
-- mayúsculas y minúsculas
-- espacios introducidos por error
-
-Si continúa fallando, contacta con el administrador.
-
-## 4. Aparece "Acceso denegado"
-
-Mensaje:
-
 ```text
-Acceso denegado. Se requieren permisos de administrador.
+https://w-ncc.asix3jyt.local/
 ```
 
-Esto significa que la cuenta actual no dispone de permisos administrativos.
+Si falla, verifica conexión a la Intranet y contacta con el administrador.
 
-Un lector no puede crear, editar ni eliminar.
+## El nombre no resuelve
 
-## 5. La web carga pero no aparecen datos
+El cliente debe usar:
 
-Puede existir un problema de comunicación entre W-NCC y B-NCC.
+```text
+DNS: 192.168.20.1
+```
 
-No modifiques la configuración. Comunica el problema al administrador.
+Windows:
 
-## 6. El navegador muestra información antigua
+```powershell
+nslookup w-ncc.asix3jyt.local
+ipconfig /flushdns
+```
 
-Prueba una recarga sin caché:
+Resultado esperado:
+
+```text
+192.168.10.10
+```
+
+## HTTPS no conecta
+
+Comprobar:
+
+```powershell
+Test-NetConnection 192.168.10.10 -Port 443
+```
+
+Si el ping funciona pero 443 falla, puede existir un problema de firewall/forwarding.
+
+## Aviso de certificado
+
+El cliente debe confiar en `ASIX G03 Internal CA`.
+
+No instalar claves privadas. Solo se distribuye el certificado público de la CA.
+
+## Login incorrecto
+
+Revisar usuario, contraseña, mayúsculas y espacios. No enviar la contraseña por capturas ni mensajes.
+
+## Acceso denegado
+
+Un lector no puede ejecutar funciones administrativas. El servidor puede responder HTTP 403.
+
+## No aparecen datos
+
+Puede existir una incidencia entre W-NCC y B-NCC/MySQL. No modificar la configuración desde el cliente.
+
+## Información antigua
+
+Usar:
 
 ```text
 Ctrl + F5
 ```
 
-## 7. FTP no conecta
+## FTP no conecta
 
-Comprueba que utilizas:
+Servidor:
 
 ```text
-192.168.10.20
+192.168.10.20:21
 ```
 
-Si no responde, puede existir un problema de red, routing, R-NCC, F-NCC o del propio servicio FTP.
+Puede fallar por F-NCC, `inetd`, R-NCC o firewall.
 
-## 8. FTP conecta pero no transfiere
+## Monitorización marca una incidencia
 
-Si puedes iniciar sesión pero `get` o `put` fallan, indica al administrador:
+Una incidencia se confirma tras comprobaciones consecutivas. Si el problema se recupera, el sistema la marcará como RESUELTA automáticamente.
 
-- nombre del archivo
-- operación realizada
-- mensaje de error
+## Qué indicar al administrador
 
-## 9. Información para el administrador
+- equipo;
+- hora;
+- operación;
+- mensaje;
+- captura sin secretos.
 
-Cuando comuniques una incidencia indica:
+## Qué no debe hacer el usuario
 
-- qué estabas haciendo
-- qué error apareció
-- desde qué equipo
-- hora aproximada
-- captura de pantalla si es posible
-
-📸 **CAPTURA RECOMENDADA:** ejemplo de un error real.
-
-## 10. Qué no debe hacer el usuario
-
-No se debe:
-
-- reiniciar servidores
-- modificar direcciones IP
-- cambiar reglas de firewall
-- modificar MySQL
-- cambiar configuraciones internas
-- compartir credenciales
+- cambiar firewall;
+- reiniciar servidores;
+- modificar MySQL;
+- cambiar certificados;
+- compartir credenciales;
+- instalar claves privadas.
