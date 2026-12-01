@@ -1,25 +1,35 @@
 # Configuraciones del proyecto
 
-Esta carpeta contiene extractos de configuración que corresponden a elementos realmente utilizados durante el despliegue.
-
-El objetivo no es duplicar toda la documentación de administrador, sino conservar configuraciones clave que ayudan a reproducir o verificar la infraestructura.
+Esta carpeta contiene configuraciones **sanitizadas** que ayudan a reproducir y verificar la infraestructura.
 
 ## Archivos
 
-- [B-NCC-netplan.yaml](./B-NCC-netplan.yaml)  
-  Configuración final de red de B-NCC después de eliminar la interfaz Default de IsardVDI.
+- `B-NCC-netplan.yaml` — red final de B-NCC.
+- `R-NCC-nat-ufw.txt` — fragmento NAT persistente de R-NCC.
+- `W-NCC-nginx-https.conf` — ejemplo de virtual host HTTP→HTTPS sin claves privadas.
+- `asix-monitor.timer` — unidad timer del monitor automático.
 
-- [R-NCC-nat-ufw.txt](./R-NCC-nat-ufw.txt)  
-  Fragmento de las reglas NAT persistentes utilizadas en R-NCC.
+## Qué NO se publica
 
-## Nota de seguridad
+- contraseñas;
+- credenciales MySQL;
+- App Password SMTP;
+- claves SSH privadas;
+- claves TLS privadas;
+- clave privada de la CA;
+- dumps reales de base de datos;
+- archivos `/var/www/config` con secretos.
 
-No se incluyen:
+## HTTPS
 
-- contraseñas
-- hashes sensibles
-- claves privadas
-- secretos
-- credenciales de servicios
+Los certificados reales se almacenan en W-NCC bajo `/etc/nginx/ssl/`, pero únicamente la configuración no sensible puede versionarse. La CA privada no debe salir del servidor administrador.
 
-La documentación completa se encuentra en [Doc_Administrador](../Doc_Administrador/).
+## Monitorización
+
+El timer ejecuta el worker cada 5 s. La lógica completa se documenta en:
+
+[Monitorización](../Doc_Administrador/Monitorizacion.md)
+
+## Nota
+
+Los ejemplos del repositorio son evidencia de configuración y referencia de reconstrucción, pero no sustituyen una copia segura de los archivos reales del servidor.
