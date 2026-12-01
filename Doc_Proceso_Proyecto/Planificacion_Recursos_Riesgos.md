@@ -1,195 +1,132 @@
 # Planificación, recursos, responsables y riesgos
 
-## 1. Objetivo
-
-Este documento consolida la planificación del proyecto **P.0-ASIXc2A-G03** para dejar en un único lugar las fases, responsables, recursos, cronología y principales riesgos.
-
-Complementa la documentación por sprints y el seguimiento realizado mediante ProofHub.
-
-## 2. Integrantes
+## Integrantes
 
 - Taylor Uriña
 - Steephen Garcia
 
-## 3. Reparto general de responsabilidades
+## Responsabilidades
 
 | Área | Responsable principal | Apoyo |
 |---|---|---|
-| Infraestructura de servidores | Taylor | Steephen |
-| R-NCC, routing, DHCP, DNS, NAT | Taylor | Steephen |
-| W-NCC y aplicación web | Taylor | Steephen |
-| B-NCC y MySQL | Taylor | Steephen |
-| F-NCC y FTP | Taylor | Steephen |
-| Cliente Linux | Steephen | Taylor |
+| R-NCC / red | Taylor | Steephen |
+| W-NCC / aplicación | Taylor | Steephen |
+| B-NCC / MySQL | Taylor | Steephen |
+| F-NCC / FTP | Taylor | Steephen |
 | Cliente Windows | Taylor | Steephen |
-| Documentación | Ambos | Ambos |
-| Pruebas y validación | Ambos | Ambos |
-| Seguimiento en ProofHub | Ambos | Ambos |
+| Cliente Linux | Steephen | Taylor |
+| Monitorización / HTTPS | Taylor | Steephen |
+| Backups / restore | Steephen | Taylor |
+| Pruebas y documentación | Ambos | Ambos |
 
-## 4. Fases del proyecto
+## Fases
 
-### Fase 1 — Análisis y planificación
-- entender el enunciado
-- identificar servidores, clientes y servicios
-- definir redes
-- organizar tareas
-- preparar ProofHub
+1. análisis y planificación;
+2. redes;
+3. servicios;
+4. backend multicapa;
+5. aplicación y seguridad;
+6. auditoría/monitorización;
+7. HTTPS;
+8. backups y recuperación;
+9. evidencias y defensa.
 
-### Fase 2 — Despliegue de red
-- crear Intranet
-- crear DMZ
-- configurar R-NCC
-- probar conectividad
+## Cronología resumida
 
-### Fase 3 — Servicios principales
-- desplegar W-NCC
-- instalar NGINX
-- desplegar B-NCC
-- instalar MySQL
-- importar 889 registros
-
-### Fase 4 — Integración multicapa
-
-```text
-W-NCC 192.168.30.1
-        |
-Backend 192.168.30.0/24
-        |
-B-NCC 192.168.30.10
-```
-
-### Fase 5 — Servicios de red
-- DHCP
-- DNS
-- NAT
-- firewall
-- FTP
-
-### Fase 6 — Aplicación web y seguridad
-- login
-- sesiones
-- roles
-- CRUD
-- protección de rutas
-- separación de permisos MySQL
-
-### Fase 7 — Validación y documentación
-- pruebas
-- incidencias
-- manuales
-- revisión de rúbrica
-- evidencias finales
-
-## 5. Cronología real
-
-| Fecha | Trabajo principal |
+| Fecha | Hito |
 |---|---|
-| 07/10/2026 | Análisis inicial y planificación |
-| 14/10/2026 | Revisión de planificación |
-| 20/10/2026 | Inicio de infraestructura y redes |
-| 21/10/2026 | W-NCC y NGINX |
-| 27/10/2026 | MVP 1 |
-| 28/10/2026 | Reorganización de documentación |
-| 03/11/2026 | Ampliación técnica |
-| 23/11/2026 | Integración, seguridad y validación |
+| 07/10/2026 | planificación |
+| 20-27/10/2026 | infraestructura y MVP |
+| 28/10-23/11/2026 | integración, documentación y seguridad |
+| 25/11/2026 | juego de pruebas |
+| 01/12/2026 | monitorización avanzada, alertas y HTTPS |
 
-El detalle de cada sesión se encuentra en [Doc.md](./Doc.md).
-
-## 6. Recursos utilizados
+## Recursos
 
 ### Infraestructura
-- IsardVDI
-- máquinas virtuales Linux
-- cliente Windows
-- cliente Linux
-- redes virtuales
+
+- IsardVDI;
+- R-NCC;
+- W-NCC;
+- B-NCC;
+- F-NCC;
+- Windows;
+- Linux.
 
 ### Software
-- Ubuntu Server
-- Windows
-- NGINX
-- PHP 8.1
-- PHP-FPM
-- MySQL 8
-- BIND9
-- isc-dhcp-server
-- UFW
-- SSH
-- FTP
 
-### Herramientas de gestión
-- ProofHub
-- GitHub
-- navegador web
-- terminal Linux
-- PowerShell
+- Ubuntu Server;
+- Windows;
+- NGINX;
+- PHP 8.1/PHP-FPM;
+- MySQL 8;
+- BIND9;
+- isc-dhcp-server;
+- UFW;
+- inetd/FTP;
+- Composer/PHPMailer;
+- systemd.
 
-## 7. Dependencias principales
+## Riesgos técnicos
 
-| Componente | Depende de |
-|---|---|
-| Clientes | R-NCC |
-| W-NCC | R-NCC y B-NCC |
-| B-NCC | W-NCC para acceso autorizado |
-| F-NCC | R-NCC |
-| Aplicación web | NGINX, PHP-FPM, MySQL |
-| Resolución interna | BIND9 |
-| Configuración de clientes | DHCP |
-| Salida a Internet | NAT de R-NCC |
-
-## 8. Riesgos técnicos
-
-| Riesgo | Impacto | Medida de mitigación |
+| Riesgo | Impacto | Mitigación actual |
 |---|---|---|
-| Error de routing | Alto | Validar rutas y gateways |
-| MySQL expuesto | Alto | Backend privado, bind-address y UFW |
-| Error DNS | Medio | Probar por IP y después por nombre |
-| NAT incorrecto | Alto | Probar con R-NCC como único gateway |
-| Configuración no persistente | Alto | Guardar reglas y rutas persistentes |
-| Pérdida de datos | Alto | Copias de seguridad de configuración y BD |
-| Permisos web incorrectos | Alto | Roles y protección en servidor |
-| FTP bloqueado | Medio | Validar puerto, routing y transferencia real |
-| Dependencia de R-NCC | Alto | Documentar recuperación y diagnóstico |
+| Error de routing | Alto | validación de rutas/gateway |
+| MySQL expuesto | Alto | backend privado + UFW |
+| DNS incorrecto | Alto | R-NCC como DNS y pruebas nslookup |
+| HTTP sin cifrar | Alto | HTTPS 443 + redirect 301 |
+| Certificado no confiado | Medio | CA interna en clientes |
+| Caída silenciosa de servicio | Alto | monitor cada 5 s |
+| Falso positivo monitor | Medio | 2 fallos / 2 recuperaciones |
+| Pérdida de datos | Alto | sistema de backups en desarrollo |
+| Secreto publicado | Alto | secretos fuera de GitHub |
+| Permisos excesivos en config | Alto | hallazgo documentado; hardening pendiente |
+| Dependencia de R-NCC | Alto | documentación y futuro plan de recuperación |
+| Dependencia de W-NCC | Alto | monitorización + backup futuro |
 
-## 9. Riesgos organizativos
+## Riesgo de pérdida de datos
 
-| Riesgo | Impacto | Mitigación |
-|---|---|---|
-| Reparto desigual de tareas | Medio | Revisión conjunta en ProofHub |
-| Documentación atrasada | Alto | Documentar por sprints |
-| Cambios no registrados | Medio | Uso de GitHub |
-| Falta de evidencias | Alto | Lista final de capturas pendientes |
-| Configuraciones diferentes entre integrantes | Medio | Documentación centralizada |
+No se considera resuelto todavía. El sistema de backups está en fase de auditoría y debe incluir:
 
-## 10. Seguimiento
+- dumps MySQL;
+- configuración;
+- SHA256;
+- validación;
+- retención;
+- systemd timers;
+- copia fuera del origen;
+- restore real en entorno de prueba.
+
+## Seguimiento
 
 ```text
-Backlog -> To Do -> In Progress -> Test / Review -> Done
+Backlog -> To Do -> In Progress -> Test/Review -> Done
 ```
 
-## 11. Estado actual
+## Estado
 
 ### Completado
-- arquitectura
-- routing
-- DHCP
-- DNS
-- NAT
-- web
-- MySQL
-- FTP
-- autenticación
-- roles
-- CRUD
-- segmentación
-- documentación principal
 
-### Pendiente
-- capturas finales
-- métricas cuantitativas de rendimiento
-- revalidación final del cliente Linux
-- preparación de la defensa
+- red segmentada;
+- DHCP/DNS/NAT;
+- W-NCC;
+- B-NCC;
+- FTP;
+- aplicación;
+- roles/CRUD;
+- auditoría;
+- monitorización;
+- alertas email;
+- HTTPS;
+- juego de pruebas actualizado.
 
-## 12. Conclusión
+### En curso
 
-Este documento consolida responsables, fases, recursos, riesgos y estado actual del proyecto.
+- auditoría de backups;
+- estrategia de restore;
+- recopilación de evidencias;
+- revisión de rúbrica.
+
+## Criterio de honestidad documental
+
+Una función no se marca como completada hasta existir implementación y prueba real. Por ello backups/restauración permanecen como **en desarrollo**.
