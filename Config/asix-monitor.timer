@@ -1,0 +1,11 @@
+[Unit]
+Description=ASIX G03 infrastructure monitor timer
+
+[Timer]
+OnBootSec=10s
+OnUnitActiveSec=5s
+AccuracySec=1s
+Unit=asix-monitor.service
+
+[Install]
+WantedBy=timers.target
