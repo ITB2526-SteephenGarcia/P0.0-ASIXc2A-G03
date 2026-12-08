@@ -1,62 +1,159 @@
-# Estado actual del proyecto — 01/12/2026
+# Estado de entrega — 09/12/2026
 
-## Completado
+## Objetivo del corte
 
-- arquitectura DMZ/Intranet/backend;
-- R-NCC routing, DHCP, DNS, NAT y firewall;
-- W-NCC NGINX/PHP;
-- B-NCC MySQL 8;
-- F-NCC FTP;
-- aplicación web;
-- roles lector/admin;
-- CRUD;
-- auditoría;
-- monitorización automática;
-- incidencias;
-- alertas por email;
-- HTTPS con CA interna;
-- cliente Windows;
-- cliente Linux configurado.
+Este documento resume lo que el equipo puede presentar y demostrar al tutor a fecha **09/12/2026**.
+
+No se atribuyen funcionalidades que no estén terminadas.
+
+## Infraestructura
+
+- [x] DMZ `192.168.10.0/24`
+- [x] Intranet `192.168.20.0/24`
+- [x] Backend `192.168.30.0/24`
+- [x] R-NCC
+- [x] W-NCC
+- [x] B-NCC
+- [x] F-NCC
+- [x] Windows
+- [x] Linux
+
+## Servicios de red
+
+- [x] routing
+- [x] IPv4 forwarding
+- [x] DHCP
+- [x] DNS
+- [x] NAT
+- [x] UFW
+- [x] forwarding Intranet→DMZ
+- [x] FTP
+- [x] MySQL
+- [x] SSH administrativo
+
+## Web
+
+```text
+https://w-ncc.asix3jyt.local/
+```
+
+- [x] NGINX
+- [x] PHP 8.1/PHP-FPM
+- [x] HTTP→HTTPS
+- [x] TLS 1.2/1.3
+- [x] CA interna
+- [x] certificado aceptado por Windows/Firefox
+
+## Aplicación
+
+- [x] login
+- [x] logout
+- [x] sesiones
+- [x] lector
+- [x] administrador
+- [x] HTTP 403
+- [x] listado
+- [x] paginación
+- [x] CREATE
+- [x] READ
+- [x] UPDATE
+- [x] DELETE
+
+Datos:
+
+```text
+889 filas MySQL
+~622 equipamientos únicos
+```
+
+## Seguridad
+
+- [x] backend privado
+- [x] B-NCC sin conexión directa a R-NCC
+- [x] MySQL limitado a W-NCC
+- [x] privilegios separados
+- [x] UFW
+- [x] HTTPS
+- [x] secretos fuera del repositorio
+- [x] contraseñas web con hash
+- [x] rutas administrativas protegidas
+
+## Auditoría
+
+- [x] LOGIN_SUCCESS
+- [x] LOGIN_FAILED
+- [x] LOGOUT
+- [x] CREATE
+- [x] UPDATE
+- [x] DELETE
+- [x] comparación antes/después en modificaciones
 
 ## Monitorización
 
-- ciclo: 5 s;
-- confirmación DOWN: 2 fallos;
-- confirmación RECOVERED: 2 OK;
-- heartbeat: 5 min;
-- contexto: 5 muestras antes/después;
-- W-NCC monitorizado en HTTPS 443.
-
-## HTTPS
-
 ```text
-https://w-ncc.asix3jyt.local
+check:       5 s
+DOWN:        2 fallos
+RECOVERED:   2 OK
+heartbeat:   5 min
+contexto:    5 antes / 5 después
 ```
 
-HTTP 80 redirige a HTTPS 443.
+- [x] R-NCC DNS 53
+- [x] W-NCC HTTPS 443
+- [x] B-NCC MySQL 3306
+- [x] F-NCC FTP 21
+- [x] Windows
+- [x] Linux
+- [x] MACHINE_DOWN
+- [x] SERVICE_DOWN
+- [x] OPEN/RESOLVED
+- [x] histórico técnico
+- [x] panel admin
+- [x] actualización web automática
+- [x] alertas email
 
-## Backups
+## Pruebas demostrables
 
-Estado: **en desarrollo**.
+Entre las pruebas realizadas o preparadas para evidencia:
 
-La auditoría de W-NCC está cerrada. R-NCC, B-NCC y F-NCC deben cerrarse antes de escribir los scripts definitivos.
+- DNS interno;
+- acceso HTTPS;
+- forwarding 443;
+- MySQL W-NCC→B-NCC;
+- rechazo de accesos no autorizados;
+- FTP;
+- roles;
+- CRUD;
+- HTTP 403;
+- caída controlada de FTP;
+- detección SERVICE_DOWN;
+- recuperación automática;
+- email de incidencia;
+- email de recuperación;
+- histórico de monitorización.
 
-Objetivo:
+## Documentación
 
-- `/srv/backups`;
-- SHA256;
-- validación;
-- retención;
-- systemd timers;
-- copia remota SSH/rsync;
-- restore de prueba;
-- secretos cifrados;
-- status.json.
+- [x] documentación de administrador
+- [x] documentación de usuario
+- [x] arquitectura
+- [x] servicios
+- [x] seguridad
+- [x] incidencias
+- [x] mantenimiento
+- [x] HTTPS/TLS
+- [x] monitorización
+- [x] planificación
+- [x] riesgos
+- [x] juego de pruebas
+- [x] cronología por sprints
 
-## Pendiente de cierre académico
+## Limitación del corte
 
-- reunir evidencias del juego de pruebas;
-- ejecutar/registrar las pruebas pendientes;
-- completar sistema de backups y restore;
-- revisar rúbrica y documentación final;
-- preparar defensa.
+El sistema automatizado de backup/restauración no forma parte de las funcionalidades que se atribuyen en este corte. Si se finaliza posteriormente, se incorporará con sus propias pruebas y documentación.
+
+## Siguiente trabajo académico
+
+- recopilar capturas/evidencias definitivas;
+- contrastar la rúbrica criterio por criterio;
+- preparar la defensa.
