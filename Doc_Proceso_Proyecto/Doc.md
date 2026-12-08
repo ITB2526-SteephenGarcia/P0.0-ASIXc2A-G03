@@ -13,7 +13,6 @@ Esta carpeta recoge la evolución cronológica de **P.0-ASIXc2A-G03**.
 - [Planificación, recursos y riesgos](./Planificacion_Recursos_Riesgos.md)
 - [Juego de pruebas](./Juego_de_Pruebas.md)
 - [Estado de entrega 09/12](./Estado_Actual.md)
-- [Guion de defensa](./Guion_Defensa_09_12_26.md)
 - [Checklist de demo](./Checklist_Demo_09_12_26.md)
 
 ## Cronología
