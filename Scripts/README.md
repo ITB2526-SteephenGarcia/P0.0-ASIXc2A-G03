@@ -1,16 +1,19 @@
 # Scripts auxiliares
 
-Esta carpeta contiene scripts auxiliares preparados para facilitar comprobaciones repetitivas.
+Scripts de validación y mantenimiento seguro.
 
-## Importante
+## `comprobaciones_linux.sh`
 
-Estos scripts no se presentan como evidencia de que fueran utilizados durante todo el despliegue original.
+Comprobaciones de solo lectura desde un cliente Linux:
 
-Su función es ayudar en la fase de validación final y mantenimiento.
+- interfaces;
+- rutas;
+- gateway R-NCC;
+- DNS interno;
+- W-NCC HTTPS 443;
+- validación del certificado si la CA está instalada;
+- F-NCC FTP 21.
 
-## Archivos
+Estos scripts ayudan a repetir comprobaciones, pero la evidencia académica debe conservar resultados/capturas reales cuando corresponda.
 
-- [comprobaciones_linux.sh](./comprobaciones_linux.sh)  
-  Ejecuta comprobaciones de solo lectura sobre red, rutas, DNS y acceso básico a los servicios principales.
-
-Las pruebas definitivas deben documentarse con sus resultados reales y capturas cuando corresponda.
+No contienen credenciales ni secretos.
