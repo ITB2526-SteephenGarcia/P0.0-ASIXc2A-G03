@@ -1,0 +1,35 @@
+# Secrets
+.env
+.env.*
+*.key
+*.p12
+*.pfx
+*.jks
+.my.cnf
+secrets/
+private/
+
+# Database dumps
+*.sql
+*.sql.gz
+*.dump
+
+# Runtime / logs
+*.log
+*.pid
+*.tmp
+
+# Local backups
+*.bak
+*.bak_*
+*~
+html_backup_*
+
+# Dependencies/build artifacts if application source is added
+vendor/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
