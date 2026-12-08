@@ -1,54 +1,36 @@
 # Manual FTP
 
-Este documento explica cómo utilizar el servicio FTP del proyecto **P.0-ASIXc2A-G03**.
+Este documento explica cómo utilizar el servicio FTP de **P.0-ASIXc2A-G03**.
 
-## 1. Servidor FTP
-
-Servidor:
+## Servidor
 
 ```text
-192.168.10.20
+IP:     192.168.10.20
+DNS:    f-ncc.asix3jyt.local
+Puerto: 21/TCP
 ```
 
-Nombre DNS:
+## Comprobar conectividad
 
-```text
-f-ncc.asix3jyt.local
-```
-
-Puerto:
-
-```text
-21/TCP
-```
-
-El servicio permite listar, descargar y subir archivos.
-
-## 2. Comprobar el puerto desde Windows
-
-Abre PowerShell y ejecuta:
+Desde Windows:
 
 ```powershell
 Test-NetConnection 192.168.10.20 -Port 21
 ```
 
-El resultado correcto debe incluir:
+Resultado esperado:
 
 ```text
 TcpTestSucceeded : True
 ```
 
-📸 **CAPTURA RECOMENDADA:** resultado de la comprobación del puerto.
-
-## 3. Conectar
-
-Ejecuta:
+## Conectar
 
 ```powershell
 ftp 192.168.10.20
 ```
 
-También se puede utilizar:
+o:
 
 ```powershell
 ftp f-ncc.asix3jyt.local
@@ -56,105 +38,66 @@ ftp f-ncc.asix3jyt.local
 
 Introduce las credenciales proporcionadas por el administrador.
 
-No muestres la contraseña en capturas.
+**No mostrar la contraseña en capturas.**
 
-## 4. Listar archivos
+## Operaciones
 
-Dentro de la sesión FTP:
+Listar:
 
 ```text
 ls
 ```
 
-Durante las pruebas se utilizó:
-
-```text
-prueba_ftp.txt
-```
-
-## 5. Descargar
-
-Para descargar:
+Descargar:
 
 ```text
 get prueba_ftp.txt
 ```
 
-El archivo probado contenía:
-
-```text
-Prueba FTP Proyecto ASICX2
-```
-
-## 6. Subir
-
-Durante las pruebas se utilizó:
-
-```text
-subida_windows.txt
-```
-
-Comando:
+Subir:
 
 ```text
 put subida_windows.txt
 ```
 
-La subida se completó correctamente.
-
-## 7. Comandos básicos
-
-| Comando | Función |
-|---|---|
-| `ls` | Mostrar archivos |
-| `get archivo` | Descargar |
-| `put archivo` | Subir |
-| `pwd` | Mostrar directorio remoto |
-| `lcd` | Consultar o cambiar directorio local |
-| `bye` | Cerrar la sesión |
-| `quit` | Cerrar la sesión |
-
-## 8. Cerrar la conexión
-
-Utiliza:
+Cerrar:
 
 ```text
 bye
 ```
 
-o:
+## Comandos básicos
 
-```text
-quit
-```
+| Comando | Función |
+|---|---|
+| `ls` | listar |
+| `get archivo` | descargar |
+| `put archivo` | subir |
+| `pwd` | directorio remoto |
+| `lcd` | directorio local |
+| `bye` / `quit` | cerrar |
 
-## 9. Problemas habituales
+## Seguridad
 
-Si el servidor no responde, comprueba primero el puerto 21.
+FTP tradicional no cifra credenciales ni datos. En este proyecto se utiliza únicamente en la infraestructura de prácticas para demostrar transferencia, routing y firewall.
 
-Si `get` falla, revisa que el archivo exista.
+En un entorno real se preferiría SFTP o FTPS.
 
-Si `put` falla, comprueba que el archivo exista en el directorio local y que tengas permisos.
+## Problemas
 
-Consulta también [Problemas frecuentes](./Problemas_Frecuentes.md).
+Si el puerto 21 no responde:
 
-## 10. Seguridad
+- comprobar F-NCC;
+- comprobar `inetd.service`;
+- comprobar R-NCC;
+- comprobar firewall.
 
-FTP tradicional no cifra las credenciales ni el tráfico como protocolos más modernos.
+Consultar también [Problemas frecuentes](./Problemas_Frecuentes.md).
 
-En este proyecto se utiliza dentro de la infraestructura de prácticas.
+## Evidencias recomendadas para la defensa
 
-El usuario debe:
-
-- utilizar solo sus credenciales
-- no compartir contraseñas
-- no subir archivos innecesarios
-- cerrar la sesión al terminar
-
-## Evidencias pendientes
-
-📸 comprobación del puerto 21  
-📸 login FTP  
-📸 resultado de `ls`  
-📸 descarga con `get`  
-📸 subida con `put`
+- `Test-NetConnection` al puerto 21;
+- login sin mostrar contraseña;
+- `ls`;
+- `get`;
+- `put`.
