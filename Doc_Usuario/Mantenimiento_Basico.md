@@ -1,18 +1,38 @@
 # Mantenimiento básico
 
-La administración de los servidores corresponde al administrador. El usuario solo debe realizar tareas sencillas en su propio equipo.
+La administración de servidores corresponde al administrador. El usuario solo realiza comprobaciones seguras en su equipo.
 
-## 1. Mantener el navegador actualizado
+## Navegador
 
-Se recomienda utilizar una versión actual del navegador para evitar incompatibilidades y problemas de seguridad.
+Mantener Firefox/Chrome/Edge actualizado.
 
-## 2. Comprobar la conexión
+## Acceso
 
-Si un servicio no carga, comprueba primero que el equipo continúa conectado a la red del proyecto.
+URL:
 
-No cambies manualmente la configuración de red si no eres el administrador.
+```text
+https://w-ncc.asix3jyt.local/
+```
 
-## 3. Recargar la página
+Si se escribe HTTP, el servidor redirige a HTTPS.
+
+## Red
+
+El cliente debe permanecer conectado a la Intranet y utilizar R-NCC como gateway/DNS.
+
+No cambiar manualmente direcciones, rutas o DNS sin indicación del administrador.
+
+## Certificado
+
+El navegador debe confiar en:
+
+```text
+ASIX G03 Internal CA
+```
+
+Si aparece una advertencia de certificado, comunicarla. No instalar archivos de clave privada.
+
+## Caché
 
 Recarga normal:
 
@@ -21,60 +41,51 @@ F5
 Ctrl + R
 ```
 
-Recarga sin caché:
+Sin caché:
 
 ```text
 Ctrl + F5
 ```
 
-## 4. Caché del navegador
+## Sesión
 
-Si se sigue mostrando una versión antigua, se puede limpiar la caché desde las opciones del navegador.
+Cerrar sesión siempre al terminar, especialmente en equipos compartidos.
 
-## 5. Cerrar sesión
+## Cuenta administrativa
 
-La aplicación utiliza autenticación.
+Usarla solo para tareas que requieran gestión. Para consulta normal es preferible una cuenta sin privilegios de escritura.
 
-Al terminar, utiliza la opción de logout, especialmente en equipos compartidos.
+## Incidencias
 
-## 6. Cuentas administrativas
+Si la web muestra un problema o el usuario observa una anomalía, informar:
 
-Las cuentas administrativas deben utilizarse solo cuando sea necesario realizar operaciones de gestión.
+- equipo;
+- hora;
+- acción;
+- mensaje;
+- captura sin secretos.
 
-Al terminar:
+## No modificar
 
-1. guarda los cambios necesarios
-2. cierra sesión
-3. cierra el navegador si el equipo es compartido
+El usuario no debe cambiar:
 
-## 7. No modificar servidores
+- R-NCC;
+- W-NCC;
+- B-NCC;
+- F-NCC;
+- firewall;
+- MySQL;
+- certificados;
+- servicios;
+- monitorización.
 
-El usuario no debe modificar:
+## Comprobaciones sencillas
 
-- R-NCC
-- W-NCC
-- B-NCC
-- F-NCC
-- firewall
-- base de datos
-- servicios de red
+Windows:
 
-## 8. Comunicar errores
+```powershell
+nslookup w-ncc.asix3jyt.local
+Test-NetConnection 192.168.10.10 -Port 443
+```
 
-Al informar de una incidencia indica:
-
-- equipo utilizado
-- acción realizada
-- mensaje de error
-- hora aproximada
-- captura si es posible
-
-## 9. Frecuencia recomendada
-
-| Tarea | Cuándo |
-|---|---|
-| Actualizar navegador | Cuando existan actualizaciones |
-| Comprobar conexión | Cuando un servicio no responda |
-| Recargar sin caché | Cuando aparezcan datos antiguos |
-| Cerrar sesión | Siempre al terminar |
-| Avisar de errores | Cuando el problema persista |
+Si el problema persiste, contactar con el administrador.
