@@ -39,39 +39,35 @@ sudo ss -lntp | grep :21
 
 ## HTTPS
 
-URL oficial:
+URL:
 
 ```text
 https://w-ncc.asix3jyt.local
 ```
 
-Validar redirección:
+Redirección:
 
 ```bash
 curl -I http://192.168.10.10
 ```
 
-Validar HTTPS local:
+HTTPS local:
 
 ```bash
 curl -k -I https://192.168.10.10
 ```
 
-No mover ni copiar claves privadas a clientes.
+No copiar claves privadas a clientes.
 
 ## Monitorización
 
-Timer:
-
 ```text
-asix-monitor.timer
+Timer: asix-monitor.timer
+Frecuencia: 5 s
 ```
 
-Frecuencia: 5 s.
-
-Comprobación manual:
-
 ```bash
+systemctl status asix-monitor.timer --no-pager
 sudo -u www-data php /var/www/html/bin/monitor-worker.php
 ```
 
@@ -81,22 +77,20 @@ Estado temporal:
 /var/lib/asix-monitor/state.json
 ```
 
-No borrar este fichero durante operación normal salvo mantenimiento controlado.
+No eliminarlo durante operación normal.
 
 ## Base de datos
 
-La aplicación espera aproximadamente:
+Valores de referencia:
 
 ```text
-889 filas MySQL
-622 equipamientos únicos
+889 filas
+~622 equipamientos únicos
 ```
 
-No usar operaciones destructivas en producción para pruebas.
+Las pruebas CRUD deben usar registros temporales y controlados.
 
 ## DNS de clientes
-
-El DNS esperado en Intranet es:
 
 ```text
 192.168.20.1
@@ -109,7 +103,7 @@ Get-DnsClientServerAddress -AddressFamily IPv4
 nslookup w-ncc.asix3jyt.local
 ```
 
-## Logs útiles
+## Logs
 
 ```bash
 sudo journalctl -u nginx
@@ -120,24 +114,23 @@ sudo journalctl -u asix-monitor.timer
 
 ## FTP
 
-El servicio real se controla con:
+Unidad real:
+
+```text
+inetd.service
+```
 
 ```bash
 sudo systemctl stop inetd
 sudo systemctl start inetd
 ```
 
-No asumir `inetutils-inetd.service`: en F-NCC la unidad observada es `inetd.service`.
-
-## Backups
-
-El sistema de backups está todavía en desarrollo. No afirmar que existe recuperación automática hasta que se hayan completado scripts, timers, copia externa y pruebas de restauración.
-
 ## Recomendaciones
 
-- ejecutar `nginx -t` antes de recargar NGINX;
-- verificar UFW después de cambios;
-- no guardar copias `.bak` dentro de `sites-enabled`;
+- validar NGINX antes de recargar;
+- revisar UFW tras cambios;
+- no guardar backups de configuración dentro de `sites-enabled`;
 - no versionar secretos;
-- registrar cambios relevantes;
-- conservar evidencia de pruebas.
+- registrar cambios;
+- conservar evidencias de pruebas;
+- no realizar cambios destructivos durante una demostración.
