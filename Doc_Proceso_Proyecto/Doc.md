@@ -12,7 +12,9 @@ Esta carpeta recoge la evolución cronológica de **P.0-ASIXc2A-G03**.
 - [Estudio previo](./Estudio_Previo_Tecnologias.md)
 - [Planificación, recursos y riesgos](./Planificacion_Recursos_Riesgos.md)
 - [Juego de pruebas](./Juego_de_Pruebas.md)
-- [Estado actual](./Estado_Actual.md)
+- [Estado de entrega 09/12](./Estado_Actual.md)
+- [Guion de defensa](./Guion_Defensa_09_12_26.md)
+- [Checklist de demo](./Checklist_Demo_09_12_26.md)
 
 ## Cronología
 
@@ -34,48 +36,68 @@ Esta carpeta recoge la evolución cronológica de **P.0-ASIXc2A-G03**.
 
 - [01/12/2026 - Monitorización, auditoría y HTTPS](./Sprint.3_01_12_26.md)
 
-## Evolución
+### Cierre para tutor
 
-El proyecto pasó de una infraestructura básica con DMZ/Intranet a una arquitectura multicapa con backend privado entre W-NCC y B-NCC.
+- **09/12/2026** — revisión completa del repositorio, actualización de documentación y preparación de demostración.
 
-Posteriormente se añadieron:
+## Evolución técnica
 
-- login y sesiones;
+La solución evolucionó desde una infraestructura básica hasta una arquitectura multicapa con:
+
+- DMZ e Intranet;
+- backend privado W-NCC↔B-NCC;
+- routing, DHCP, DNS, NAT y firewall;
+- NGINX/PHP;
+- MySQL;
+- FTP;
+- autenticación y sesiones;
 - roles;
 - CRUD;
 - auditoría;
-- monitorización automática;
-- detección de incidencias;
+- monitorización;
+- incidencias;
 - alertas por email;
 - HTTPS con CA interna;
-- histórico optimizado de monitorización.
+- histórico técnico optimizado.
 
-## Estado actual
+## Estado del corte 09/12
 
-La infraestructura principal y la aplicación están desplegadas. El trabajo técnico pendiente más relevante es el sistema de backups/restauración, actualmente en fase de auditoría previa.
+La infraestructura principal, la aplicación, la seguridad, HTTPS y la monitorización están listas para demostración.
 
-La fase académica pendiente se centra también en consolidar evidencias y revisar la rúbrica.
+El trabajo académico restante se centra en:
 
-## Herramientas
+- evidencias finales;
+- revisión de rúbrica;
+- defensa.
+
+No se atribuye en este corte una funcionalidad automatizada de backup/restauración.
+
+## Herramientas utilizadas
 
 - IsardVDI
 - ProofHub
 - GitHub
-- Linux/Windows
-- NGINX/PHP
-- MySQL
+- Ubuntu / Windows
+- NGINX
+- PHP 8.1 / PHP-FPM
+- MySQL 8
 - BIND9
+- isc-dhcp-server
 - UFW
+- OpenSSL
+- PHPMailer
 - systemd
+- SSH
 
-## Objetivo de la documentación de proceso
+## Objetivo de esta documentación
 
-Mostrar:
+Mostrar de forma trazable:
 
-- qué cambió;
+- qué se hizo;
+- cuándo;
 - por qué;
-- qué pruebas se realizaron;
-- qué incidencias aparecieron;
-- qué tareas siguen pendientes.
+- qué problemas aparecieron;
+- cómo se corrigieron;
+- qué se puede demostrar actualmente.
 
-La documentación operativa se mantiene en [Doc_Administrador](../Doc_Administrador/).
+La documentación operativa se encuentra en [Doc_Administrador](../Doc_Administrador/).
