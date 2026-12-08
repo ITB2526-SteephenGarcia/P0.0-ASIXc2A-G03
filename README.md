@@ -8,6 +8,14 @@ Proyecto del equipo **ASIXc2A-G03**, desplegado sobre **IsardVDI**. El repositor
 
 ---
 
+## Presentación al tutor — 09/12/2026
+
+- [Guion de defensa](./Doc_Proceso_Proyecto/Guion_Defensa_09_12_26.md)
+- [Checklist previo a la demo](./Doc_Proceso_Proyecto/Checklist_Demo_09_12_26.md)
+- [Estado de entrega](./Doc_Proceso_Proyecto/Estado_Actual.md)
+
+---
+
 ## 1. Estado del proyecto
 
 La infraestructura principal está desplegada:
@@ -322,6 +330,8 @@ README.md
 - [Servicios](./Doc_Administrador/Servicios.md)
 - [Estado de entrega 09/12](./Doc_Proceso_Proyecto/Estado_Actual.md)
 - [Juego de pruebas](./Doc_Proceso_Proyecto/Juego_de_Pruebas.md)
+- [Guion de defensa 09/12](./Doc_Proceso_Proyecto/Guion_Defensa_09_12_26.md)
+- [Checklist de demo 09/12](./Doc_Proceso_Proyecto/Checklist_Demo_09_12_26.md)
 - [Manual de uso](./Doc_Usuario/Manual_Uso.md)
 
 ---
