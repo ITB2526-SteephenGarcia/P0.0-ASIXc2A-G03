@@ -2,64 +2,76 @@
 
 ## Despliegue de infraestructura para una aplicación multicapa
 
-Repositorio del proyecto **ASIXc2A-G03**, desplegado sobre IsardVDI. Recoge arquitectura, configuración, pruebas, documentación de usuario y administrador y seguimiento del proyecto.
+Proyecto del equipo **ASIXc2A-G03**, desplegado sobre **IsardVDI**. El repositorio reúne la arquitectura, configuración sanitizada, documentación de administrador y usuario, seguimiento del proyecto y juego de pruebas.
 
-## Estado actual
+> **Corte de presentación: 09/12/2026.** Este estado describe únicamente funcionalidades desplegadas y validadas. No se atribuyen capacidades que no estén terminadas.
 
-La infraestructura principal está desplegada y operativa:
+---
 
-- **R-NCC**: routing, firewall, NAT, DHCP y DNS.
-- **W-NCC**: NGINX, PHP 8.1/PHP-FPM, aplicación web, auditoría y monitorización.
-- **B-NCC**: MySQL 8 en red backend privada.
-- **F-NCC**: FTP sobre inetd.
-- **Windows** y **Linux**: clientes de Intranet.
-- **HTTPS** activo en W-NCC mediante CA interna.
-- **Monitorización automática** con detección y recuperación de incidencias.
-- **Alertas por email** para incidencias y recuperaciones.
-- **Backups**: actualmente en fase de auditoría y diseño; todavía no se presentan como desplegados.
+## 1. Estado del proyecto
 
-## Arquitectura
+La infraestructura principal está desplegada:
+
+- **R-NCC** — routing, firewall, NAT, DHCP y DNS.
+- **W-NCC** — NGINX, PHP 8.1/PHP-FPM, aplicación web, auditoría, monitorización y HTTPS.
+- **B-NCC** — MySQL 8 en red backend privada.
+- **F-NCC** — servicio FTP sobre `inetd`.
+- **Windows** — cliente de Intranet validado.
+- **Linux** — cliente de Intranet integrado y monitorizado.
+- **Aplicación web** — login, sesiones, roles, CRUD y protección de rutas.
+- **Auditoría** — login, logout y CRUD.
+- **Monitorización** — checks automáticos, incidencias, histórico y alertas.
+- **HTTPS** — CA interna, TLS 1.2/1.3 y redirección HTTP→HTTPS.
+- **Email de alertas** — envío únicamente en alta y recuperación de incidencias.
+
+---
+
+## 2. Arquitectura final
 
 ```text
                                Red exterior
                                     |
                                   R-NCC
-                         Router / Firewall / NAT
-                          /                   \
-                         /                     \
-            DMZ 192.168.10.0/24       Intranet 192.168.20.0/24
-               |                              |
-       +-------+-------+               +------+------+
-       |               |               |             |
-     W-NCC           F-NCC          Windows         Linux
-  192.168.10.10   192.168.10.20  192.168.20.100  192.168.20.20
-       |
-       | 192.168.30.1
-       |
-     Backend 192.168.30.0/24
-       |
-     B-NCC
-  192.168.30.10
+                    Router / Firewall / NAT / DNS / DHCP
+                        /                       \
+                       /                         \
+            DMZ 192.168.10.0/24        Intranet 192.168.20.0/24
+                 |                              |
+        +--------+--------+              +------+------+
+        |                 |              |             |
+      W-NCC             F-NCC         Windows         Linux
+   192.168.10.10     192.168.10.20  192.168.20.100  192.168.20.20
+        |
+        | 192.168.30.1
+        |
+   Backend 192.168.30.0/24
+        |
+      B-NCC
+   192.168.30.10
 ```
 
-**B-NCC no está conectado directamente a R-NCC.** Solo W-NCC accede a B-NCC a través de la red backend privada.
+**B-NCC no está conectado directamente a R-NCC.** La base de datos solo es accesible desde W-NCC por la red backend privada.
 
-## Redes e inventario
+---
+
+## 3. Inventario
 
 | Elemento | Dirección | Función |
 |---|---|---|
 | R-NCC DMZ | 192.168.10.1 | Gateway DMZ |
-| R-NCC Intranet | 192.168.20.1 | Gateway, DHCP y DNS de clientes |
-| W-NCC DMZ | 192.168.10.10 | Web / monitorización |
+| R-NCC Intranet | 192.168.20.1 | Gateway, DHCP y DNS |
+| W-NCC DMZ | 192.168.10.10 | HTTPS, PHP y monitorización |
 | W-NCC backend | 192.168.30.1 | Acceso privado a MySQL |
 | B-NCC | 192.168.30.10 | MySQL 8 |
 | F-NCC | 192.168.10.20 | FTP 21/TCP |
 | Windows | 192.168.20.100 | Cliente Intranet |
 | Linux | 192.168.20.20 | Cliente Intranet |
 
-## DNS interno
+---
 
-Zona utilizada:
+## 4. DNS interno
+
+Zona:
 
 ```text
 asix3jyt.local
@@ -73,89 +85,159 @@ w-ncc.asix3jyt.local -> 192.168.10.10
 f-ncc.asix3jyt.local -> 192.168.10.20
 ```
 
-Los clientes de Intranet deben utilizar **192.168.20.1** como DNS.
+Los clientes de Intranet deben utilizar:
 
-## Acceso web y HTTPS
+```text
+DNS: 192.168.20.1
+```
 
-La aplicación se utiliza mediante:
+---
+
+## 5. Aplicación web y HTTPS
+
+URL oficial:
 
 ```text
 https://w-ncc.asix3jyt.local/
 ```
 
-El puerto 80 permanece abierto únicamente para redirigir:
+Flujo:
 
 ```text
-HTTP :80 -> 301 -> HTTPS :443
+HTTP :80
+   |
+   | 301
+   v
+HTTPS :443
+   |
+   v
+NGINX -> PHP-FPM -> aplicación
 ```
 
-Se utiliza una CA interna del proyecto:
+TLS permitido:
+
+```text
+TLS 1.2
+TLS 1.3
+```
+
+CA interna:
 
 ```text
 ASIX G03 Internal CA
 ```
 
-La clave privada de la CA y las credenciales de servicios **no se almacenan en GitHub**.
+Las claves privadas y credenciales no se almacenan en GitHub.
 
-## Aplicación web
+---
+
+## 6. Aplicación
 
 Funciones implementadas:
 
-- login y logout;
-- sesiones PHP;
-- roles `lector` y `admin`;
-- listado paginado de equipamientos;
-- CRUD administrativo;
-- protección de rutas con HTTP 403;
-- auditoría de login, logout y CRUD;
-- panel de monitorización;
-- histórico de incidencias y muestras técnicas.
+- autenticación;
+- sesiones;
+- roles;
+- dashboard;
+- listado paginado;
+- CREATE;
+- READ;
+- UPDATE;
+- DELETE;
+- HTTP 403 para rutas administrativas;
+- auditoría;
+- monitorización;
+- histórico de incidencias.
 
-Datos principales:
+Datos:
 
-- **889 filas MySQL**;
-- aproximadamente **622 `register_id` distintos** mostrados como equipamientos únicos;
-- backend MySQL en `192.168.30.10:3306`.
+```text
+889 filas MySQL
+~622 register_id distintos
+```
 
-## Roles
+---
+
+## 7. Roles
 
 ### `bchecker` — lector
 
-Puede consultar información, pero no crear, modificar ni eliminar.
+Puede consultar información.
+
+No puede:
+
+- crear;
+- editar;
+- eliminar;
+- acceder a funciones administrativas.
 
 ### `web_admin` — administrador
 
-Puede consultar y ejecutar CREATE, UPDATE y DELETE. También dispone de acceso a la auditoría y a la vista técnica avanzada de monitorización.
+Puede:
 
-## Auditoría
+- consultar;
+- crear;
+- editar;
+- eliminar;
+- consultar auditoría;
+- consultar la vista técnica avanzada de monitorización.
 
-La aplicación registra eventos relevantes en `audit_log`, entre ellos:
+---
 
-- `LOGIN_SUCCESS`;
-- `LOGIN_FAILED`;
-- `LOGOUT`;
-- `CREATE`;
-- `UPDATE`;
-- `DELETE`.
+## 8. MySQL y aislamiento
 
-No se registran contraseñas ni hashes. Las modificaciones pueden conservar datos anteriores y posteriores para facilitar la trazabilidad.
+B-NCC:
 
-## Monitorización
+```text
+192.168.30.10:3306
+```
 
-W-NCC ejecuta un worker independiente del navegador mediante systemd.
+Origen de aplicación autorizado:
 
-Política actual:
+```text
+W-NCC backend -> 192.168.30.1
+```
 
-| Parámetro | Valor |
-|---|---:|
-| Comprobación | cada 5 s |
-| Confirmación DOWN | 2 fallos consecutivos |
-| Confirmación RECOVERED | 2 comprobaciones correctas |
-| Heartbeat persistente | cada 5 min |
-| Contexto de incidencia | 5 muestras antes + 5 después |
-| Email | solo alta y recuperación de incidencia |
+Privilegios:
 
-Servicios comprobados:
+- `bchecker`: lectura.
+- `web_admin`: SELECT, INSERT, UPDATE, DELETE.
+
+Los clientes de Intranet no acceden directamente a B-NCC.
+
+---
+
+## 9. Auditoría
+
+Eventos principales registrados:
+
+```text
+LOGIN_SUCCESS
+LOGIN_FAILED
+LOGOUT
+CREATE
+UPDATE
+DELETE
+```
+
+Las modificaciones pueden conservar estado anterior/posterior. No se registran contraseñas ni hashes.
+
+---
+
+## 10. Monitorización
+
+La supervisión se ejecuta en W-NCC mediante systemd, independientemente del navegador.
+
+| Parámetro | Configuración |
+|---|---|
+| Check | cada 5 s |
+| DOWN | 2 fallos consecutivos |
+| RECOVERED | 2 comprobaciones correctas |
+| Heartbeat | cada 5 min |
+| Contexto | 5 muestras antes + 5 después |
+| Email | solo alta y recuperación |
+
+Servicios:
 
 | Equipo | Comprobación |
 |---|---|
@@ -166,100 +248,129 @@ Servicios comprobados:
 | Windows | conectividad |
 | Linux | conectividad |
 
-El panel diferencia entre **máquina caída** y **servicio caído** y gestiona estados `OPEN` y `RESOLVED`.
+El sistema diferencia entre **máquina caída** y **servicio caído** y gestiona incidencias `OPEN` / `RESOLVED`.
 
-Más información: [Monitorización](./Doc_Administrador/Monitorizacion.md).
+---
 
-## Seguridad
+## 11. Seguridad aplicada
 
-Medidas aplicadas:
+- DMZ, Intranet y backend separados.
+- B-NCC aislado.
+- UFW.
+- Forwarding explícito en R-NCC.
+- MySQL restringido a W-NCC.
+- HTTPS.
+- TLS 1.2/1.3.
+- Roles de aplicación.
+- Privilegios MySQL diferenciados.
+- Secretos fuera del webroot.
+- Auditoría.
+- Monitorización continua.
+- Claves privadas fuera del repositorio.
 
-- segmentación DMZ / Intranet / backend;
-- B-NCC aislado de R-NCC;
-- UFW;
-- forwarding explícito en R-NCC;
-- MySQL restringido a W-NCC;
-- HTTPS con TLS 1.2/1.3;
-- roles de aplicación;
-- privilegios MySQL diferenciados;
-- secretos fuera del webroot;
-- auditoría de operaciones;
-- CA y claves privadas excluidas del repositorio.
+---
 
-## Backups y recuperación
+## 12. Pruebas destacadas
 
-El sistema de backups **no se marca todavía como completado**. La fase actual es la auditoría de las máquinas y el diseño de política. El objetivo acordado incluye:
+Se han diseñado casos para:
 
-- backups selectivos, no imágenes completas indiscriminadas;
-- SHA256;
-- validación de compresión;
-- retención;
-- systemd timers;
-- copia fuera de la máquina original por SSH/rsync;
-- restauraciones en entornos de prueba;
-- secretos separados y cifrados;
-- `/var/lib/asix-backup/status.json` para futura integración web.
+- interfaces y routing;
+- DHCP;
+- DNS;
+- NAT;
+- firewall;
+- HTTPS;
+- TLS;
+- login y roles;
+- CRUD;
+- MySQL;
+- FTP;
+- cliente Linux;
+- auditoría;
+- monitorización;
+- caída de servicio;
+- recuperación;
+- email;
+- histórico.
 
-## Estructura del repositorio
+Consultar [Juego de pruebas](./Doc_Proceso_Proyecto/Juego_de_Pruebas.md).
+
+---
+
+## 13. Estructura del repositorio
 
 ```text
 Config/                 Configuraciones sanitizadas
-Doc_Administrador/      Arquitectura, servicios, seguridad y operación
-Doc_Proceso_Proyecto/   Sprints, planificación y pruebas
-Doc_Usuario/            Manuales para usuarios
-Scripts/                Comprobaciones y automatizaciones publicables
+Doc_Administrador/      Operación técnica
+Doc_Proceso_Proyecto/   Evolución, planificación y pruebas
+Doc_Usuario/            Manuales de usuario
+Scripts/                Comprobaciones auxiliares
 README.md
 ```
 
-## Documentos clave
+---
+
+## 14. Documentos clave
 
 - [Arquitectura](./Doc_Administrador/Arquitectura.md)
+- [Instalación](./Doc_Administrador/Instalacion.md)
 - [W-NCC](./Doc_Administrador/W-NCC.md)
-- [Monitorización](./Doc_Administrador/Monitorizacion.md)
 - [HTTPS y TLS](./Doc_Administrador/HTTPS-TLS.md)
+- [Monitorización](./Doc_Administrador/Monitorizacion.md)
+- [Incidencias](./Doc_Administrador/Incidencias.md)
 - [Seguridad y firewall](./Doc_Administrador/Seguridad-Firewall.md)
 - [Servicios](./Doc_Administrador/Servicios.md)
-- [Incidencias](./Doc_Administrador/Incidencias.md)
+- [Estado de entrega 09/12](./Doc_Proceso_Proyecto/Estado_Actual.md)
 - [Juego de pruebas](./Doc_Proceso_Proyecto/Juego_de_Pruebas.md)
 - [Manual de uso](./Doc_Usuario/Manual_Uso.md)
 
-## Seguridad del repositorio
+---
 
-No se deben publicar:
+## 15. Seguridad del repositorio
+
+No se publican:
 
 - contraseñas;
 - App Passwords SMTP;
+- credenciales MySQL;
 - claves privadas TLS/CA;
 - claves SSH privadas;
-- dumps SQL reales con datos sensibles;
-- archivos de configuración con credenciales;
+- dumps reales;
 - tokens.
 
-Los archivos de ejemplo deben utilizar placeholders.
+---
 
-## Estado resumido
+## 16. Estado resumido
 
-- [x] Arquitectura de red
+- [x] Arquitectura y segmentación
 - [x] Routing y forwarding
 - [x] DHCP
 - [x] DNS
 - [x] NAT
 - [x] Firewall
-- [x] W-NCC / PHP / NGINX
+- [x] W-NCC / NGINX / PHP-FPM
 - [x] HTTPS
 - [x] B-NCC / MySQL
 - [x] F-NCC / FTP
-- [x] Aplicación web
-- [x] Login y roles
+- [x] Cliente Windows
+- [x] Cliente Linux
+- [x] Login y sesiones
+- [x] Roles
 - [x] CRUD
 - [x] Auditoría
 - [x] Monitorización automática
-- [x] Incidencias y alertas email
-- [x] Cliente Windows
-- [x] Cliente Linux configurado en Intranet
-- [ ] Sistema de backups y restauración — en desarrollo
-- [ ] Consolidación final de evidencias de la rúbrica
+- [x] Incidencias y recuperación
+- [x] Alertas email
+- [x] Documentación técnica
+- [x] Documentación de usuario
+- [x] Juego de pruebas definido
 
-## Autores
+### Fuera del corte funcional presentado
 
-Proyecto del equipo **ASIXc2A-G03** — Taylor Uriña y Steephen Garcia.
+No se atribuye en este estado un sistema de backup/restauración automatizado. Si se completa posteriormente, se documentará como ampliación independiente.
+
+---
+
+## 17. Autores
+
+**Taylor Uriña** y **Steephen Garcia** — ASIXc2A-G03.
