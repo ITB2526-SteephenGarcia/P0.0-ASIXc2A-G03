@@ -4,7 +4,7 @@
 
 W-NCC es la capa web y de supervisión de la infraestructura.
 
-Funciones actuales:
+Funciones desplegadas:
 
 - NGINX;
 - PHP 8.1 / PHP-FPM;
@@ -15,22 +15,18 @@ Funciones actuales:
 - CRUD;
 - auditoría;
 - monitorización;
-- gestión de incidencias;
-- alertas por email;
+- incidencias;
+- alertas email;
 - HTTPS.
 
 ## 2. Red
-
-Interfaces de proyecto:
 
 ```text
 DMZ:     192.168.10.10/24
 Backend: 192.168.30.1/24
 ```
 
-La red backend conecta únicamente W-NCC y B-NCC.
-
-Durante la auditoría se observaron además interfaces de gestión de IsardVDI; no forman parte del direccionamiento funcional del proyecto y no deben confundirse con DMZ/backend.
+La interfaz backend conecta W-NCC exclusivamente con B-NCC.
 
 ## 3. Software
 
@@ -42,6 +38,7 @@ Durante la auditoría se observaron además interfaces de gestión de IsardVDI; 
 - Composer
 - PHPMailer
 - systemd
+- OpenSSL
 
 Webroot:
 
@@ -55,52 +52,44 @@ Configuración sensible:
 /var/www/config
 ```
 
-Dependencias Composer:
-
-```text
-/var/www/vendor
-```
-
 ## 4. HTTPS
 
-URL oficial de la aplicación:
+URL:
 
 ```text
 https://w-ncc.asix3jyt.local/
 ```
 
-HTTP 80 solo realiza redirección 301 a HTTPS.
-
 Puertos:
 
 ```text
-80/tcp  -> redirect
-443/tcp -> aplicación
+80/tcp  -> redirect 301
+443/tcp -> aplicación HTTPS
 ```
 
-Protocolos TLS habilitados:
+TLS:
 
 ```text
 TLSv1.2
 TLSv1.3
 ```
 
-CA interna:
+CA:
 
 ```text
 ASIX G03 Internal CA
 ```
 
-Rutas locales de certificados:
+Certificados:
 
 ```text
 /etc/nginx/ssl/ca/
 /etc/nginx/ssl/w-ncc/
 ```
 
-**No deben publicarse las claves privadas**.
+Las claves privadas no se publican.
 
-Validaciones:
+Validación:
 
 ```bash
 sudo nginx -t
@@ -111,22 +100,22 @@ curl -k -I https://192.168.10.10
 
 ## 5. Firewall
 
-W-NCC permite desde Intranet:
+W-NCC permite desde la Intranet:
 
 ```text
 192.168.20.0/24 -> 80/tcp
 192.168.20.0/24 -> 443/tcp
 ```
 
-SSH administrativo se limita al origen definido en la arquitectura.
-
-R-NCC contiene además reglas de forwarding hacia W-NCC:80 y W-NCC:443.
+R-NCC realiza el forwarding correspondiente hacia W-NCC.
 
 ## 6. Aplicación
 
-La aplicación incluye:
+Rutas principales:
 
 ```text
+/login.php
+/logout.php
 /dashboard.php
 /equipaments/
 /monitoring.php
@@ -134,12 +123,12 @@ La aplicación incluye:
 /api/
 ```
 
-Autenticación:
+Roles:
 
-- `bchecker`: lector.
-- `web_admin`: administrador.
+- `bchecker` — lector.
+- `web_admin` — administrador.
 
-Funciones de control:
+Funciones de autorización:
 
 ```php
 requireLogin()
@@ -147,34 +136,37 @@ requireAdmin()
 isAdmin()
 ```
 
-Las rutas administrativas devuelven HTTP 403 a usuarios sin privilegios.
+Las rutas administrativas devuelven HTTP 403 a usuarios sin permisos.
 
-## 7. Base de datos
+## 7. MySQL
 
-B-NCC:
+Servidor:
 
 ```text
 192.168.30.10:3306
 ```
 
-Origen de W-NCC:
+Origen:
 
 ```text
 192.168.30.1
 ```
 
-Conexiones:
+Cuentas de aplicación:
 
-- `database.php` usa una cuenta de lectura.
-- `database_admin.php` usa una cuenta con SELECT/INSERT/UPDATE/DELETE.
+- lectura;
+- CRUD administrativo.
 
 No se publican credenciales.
 
 ## 8. Datos
 
-La tabla principal contiene 889 filas. La aplicación trabaja con aproximadamente 622 `register_id` distintos para la vista de equipamientos.
+```text
+889 filas MySQL
+~622 register_id distintos
+```
 
-La tabla visible usa paginación y una selección compacta de columnas.
+La interfaz utiliza paginación y una tabla compacta.
 
 ## 9. Auditoría
 
@@ -184,18 +176,18 @@ Tabla:
 audit_log
 ```
 
-Eventos principales:
+Eventos:
 
-- LOGIN_SUCCESS
-- LOGIN_FAILED
-- LOGOUT
-- CREATE
-- UPDATE
-- DELETE
+```text
+LOGIN_SUCCESS
+LOGIN_FAILED
+LOGOUT
+CREATE
+UPDATE
+DELETE
+```
 
-Los UPDATE pueden conservar JSON antes/después para mostrar campos modificados.
-
-Los intentos de login fallidos registran usuario intentado, IP y estado, pero **nunca contraseña ni hash**.
+Los UPDATE pueden conservar el estado anterior y posterior. No se registran contraseñas ni hashes.
 
 ## 10. Monitorización
 
@@ -217,19 +209,15 @@ Timer:
 asix-monitor.timer
 ```
 
-Frecuencia:
-
-```text
-5 segundos
-```
-
 Política:
 
-- 2 fallos consecutivos para confirmar DOWN;
-- 2 éxitos consecutivos para confirmar RECOVERED;
-- heartbeat persistente cada 5 min;
-- buffer de 5 muestras anteriores;
-- 5 muestras posteriores al evento.
+```text
+check:       5 s
+DOWN:        2 fallos
+RECOVERED:   2 OK
+heartbeat:   5 min
+contexto:    5 antes / 5 después
+```
 
 Servicios:
 
@@ -242,7 +230,7 @@ Windows conectividad
 Linux   conectividad
 ```
 
-## 11. Incidencias y alertas
+## 11. Incidencias
 
 Tablas:
 
@@ -251,7 +239,7 @@ monitoring_history
 incidents
 ```
 
-Tipos principales:
+Tipos:
 
 ```text
 MACHINE_DOWN
@@ -265,23 +253,21 @@ OPEN
 RESOLVED
 ```
 
-Cuando se crea una incidencia se puede enviar email a los administradores. Al recuperarse, se envía un segundo mensaje con la duración. El fallo de SMTP no debe detener el monitor.
+El sistema calcula duración y puede alertar por email en alta y recuperación.
 
-## 12. Panel web
+## 12. Panel admin
 
-El panel de monitorización actualiza automáticamente:
+`web_admin` dispone de:
 
-- tarjetas de máquinas;
-- latencia;
-- disponibilidad del servicio;
+- auditoría;
+- motor de monitorización;
+- últimas muestras;
 - incidencias;
-- histórico técnico reciente.
+- histórico técnico.
 
-El administrador ve además el motor de monitorización y las últimas muestras. Las nuevas muestras aparecen dinámicamente sin recargar la página.
+Las muestras nuevas se actualizan sin recargar la página.
 
 ## 13. Mantenimiento
-
-Comandos útiles:
 
 ```bash
 sudo nginx -t
@@ -295,35 +281,23 @@ sudo ss -lntp | grep -E ':80|:443'
 
 ## 14. Seguridad de ficheros
 
-Los secretos deben permanecer fuera del repositorio. La auditoría de backups detectó además que los permisos de algunos ficheros de `/var/www/config` requieren revisión de hardening. La corrección debe ejecutarse de forma controlada y documentada para no romper PHP-FPM.
+Los secretos permanecen fuera del repositorio.
 
-## 15. Backups
+Se identificó como hardening pendiente revisar permisos demasiado amplios en algún fichero sensible de `/var/www/config`; cualquier cambio debe mantener el acceso necesario para PHP-FPM.
 
-W-NCC ya fue auditado para el futuro sistema de backups, pero el backup automático todavía no se considera desplegado.
+## 15. Criterios de validación
 
-Elementos previstos:
-
-- `/var/www/html`;
-- configuración NGINX;
-- PHP 8.1;
-- unidades systemd del monitor;
-- Composer metadata;
-- configuración sensible separada y cifrada.
-
-`vendor` se considera reconstruible mediante Composer.
-
-## 16. Criterios de validación
-
-- [x] NGINX operativo
-- [x] PHP-FPM operativo
-- [x] HTTPS 443 operativo
-- [x] HTTP redirige a HTTPS
-- [x] acceso a B-NCC por backend
-- [x] login y sesiones
+- [x] NGINX
+- [x] PHP-FPM
+- [x] HTTPS 443
+- [x] redirect 80→443
+- [x] acceso privado a B-NCC
+- [x] login/logout
 - [x] roles
 - [x] CRUD
+- [x] HTTP 403
 - [x] auditoría
-- [x] monitorización automática
-- [x] alertas de incidencia
+- [x] monitorización
+- [x] incidencias
+- [x] alertas email
 - [x] panel técnico admin
-- [ ] backup/restauración automatizados
