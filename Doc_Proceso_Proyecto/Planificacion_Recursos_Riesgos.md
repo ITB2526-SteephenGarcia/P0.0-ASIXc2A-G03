@@ -125,13 +125,85 @@
 | Evidencias insuficientes | juego de pruebas |
 | Confusión sobre estado real | Estado_Actual.md |
 
-## 9. Seguimiento
+## 9. Riesgos inherentes, prevencion y medios necesarios
+
+Este apartado desarrolla de forma específica el criterio de la rúbrica sobre **riesgos inherentes a la ejecución del proyecto, prevención y medios necesarios**.
+
+El proyecto se realiza principalmente sobre máquinas virtuales en IsardVDI y puestos informáticos. Por ello, los riesgos laborales físicos son reducidos, pero siguen existiendo riesgos asociados al puesto de trabajo, al material eléctrico y al cableado, además de los riesgos técnicos propios de la infraestructura.
+
+### 9.1 Riesgos técnicos
+
+| Riesgo | Impacto | Medida preventiva | Responsable | Medios necesarios |
+|---|---|---|---|---|
+| Error de routing o gateway | Alto | validar `ip route`, gateways y conectividad antes/después de cambios | responsable de red | terminal, documentación de red, pruebas ping/traceroute |
+| Regla de firewall incorrecta | Alto | aplicar mínimo privilegio y comprobar UFW tras cada cambio | responsable de red | UFW, reglas documentadas, pruebas TCP |
+| Exposición de MySQL | Alto | mantener B-NCC en backend privado y limitar 3306 a W-NCC | responsable B-NCC | UFW, red backend, `ss`, pruebas negativas |
+| Cambio que deje NGINX sin servicio | Alto | ejecutar `nginx -t` antes de recargar | responsable W-NCC | NGINX, journalctl, copia de configuración controlada |
+| Error de DNS | Alto | validar zona y resolución desde clientes antes de cerrar cambios | responsable R-NCC | BIND9, `nslookup`, `dig` |
+| Pérdida o modificación accidental de datos | Alto | usar registros temporales para CRUD y evitar pruebas destructivas sobre producción | ambos | cuentas con privilegios limitados, auditoría, procedimiento de pruebas |
+| Exposición de credenciales o claves | Alto | mantener secretos fuera de GitHub y del webroot; no mostrarlos en evidencias | ambos | `.gitignore`, permisos, configuración separada |
+| Certificado o TLS mal configurado | Medio/Alto | validar NGINX, SAN, puerto 443 y confianza de la CA | responsable W-NCC | OpenSSL, NGINX, navegador, CA interna |
+| Caída silenciosa de servicio | Alto | monitorización automática e incidencias | responsable W-NCC | systemd timer, panel, MySQL, email |
+| Falso positivo de monitorización | Medio | exigir 2 fallos para DOWN y 2 OK para recuperación | responsable W-NCC | motor de monitorización y estado persistente |
+
+### 9.2 Riesgos laborales y del puesto de trabajo
+
+| Riesgo | Impacto | Medida preventiva | Responsable | Medios necesarios |
+|---|---|---|---|---|
+| Fatiga visual por uso prolongado de pantalla | Medio | pausas periódicas, distancia adecuada y ajuste de brillo | cada integrante | puesto de trabajo regulado y descansos |
+| Mala postura / sobrecarga muscular | Medio | ajustar silla, pantalla y teclado; alternar tareas | cada integrante | mobiliario adecuado |
+| Tropiezos por cableado | Bajo/Medio | mantener cables recogidos y zonas de paso despejadas | equipo | canalización/orden del puesto |
+| Riesgo eléctrico de equipos | Alto | no manipular alimentación con equipos energizados y usar material en buen estado | equipo / centro | tomas adecuadas, regletas homologadas |
+| Sobrecarga de trabajo o errores por fatiga | Medio | reparto de tareas, ProofHub y revisión entre compañeros | ambos | planificación, descansos y seguimiento |
+
+### 9.3 Procedimiento preventivo ante cambios
+
+Antes de un cambio relevante:
+
+1. identificar el servicio afectado;
+2. comprobar el estado inicial;
+3. registrar la tarea;
+4. aplicar el cambio mínimo necesario;
+5. validar sintaxis/configuración;
+6. comprobar conectividad y servicio;
+7. revisar monitorización e incidencias;
+8. documentar el resultado.
+
+### 9.4 Medios disponibles
+
+- IsardVDI para aislar las máquinas del proyecto;
+- GitHub para control de cambios y documentación;
+- ProofHub para planificación y seguimiento;
+- UFW y segmentación de red;
+- NGINX, OpenSSL y CA interna para HTTPS;
+- BIND9 y DHCP para servicios de red;
+- monitorización automática, incidencias y email;
+- auditoría de aplicación para trazabilidad;
+- documentación de administrador y usuario;
+- juego de pruebas para validar cambios.
+
+### 9.5 Responsabilidad y actuación
+
+Cada integrante es responsable de validar los cambios que realiza. En cambios que afecten a routing, firewall, base de datos o seguridad, se realiza revisión conjunta antes de considerarlos cerrados.
+
+Si un cambio provoca una incidencia:
+
+1. detener cambios adicionales;
+2. identificar la capa afectada;
+3. consultar estado y logs;
+4. restaurar la última configuración conocida funcional cuando proceda;
+5. comprobar el servicio;
+6. registrar la incidencia y la solución.
+
+Con este apartado se deja documentada la identificación de riesgos técnicos y laborales, las medidas preventivas, responsables y medios necesarios para la ejecución del proyecto.
+
+## 10. Seguimiento
 
 ```text
 Backlog -> To Do -> In Progress -> Test/Review -> Done
 ```
 
-## 10. Estado del corte 09/12
+## 11. Estado del corte 09/12
 
 ### Completado
 
@@ -152,6 +224,6 @@ Backlog -> To Do -> In Progress -> Test/Review -> Done
 - revisión de rúbrica;
 - defensa.
 
-## 11. Alcance
+## 12. Alcance
 
 Este documento no atribuye un sistema automatizado de backup/restauración dentro del corte presentado. Cualquier trabajo posterior en esa área se documentará como ampliación separada.
