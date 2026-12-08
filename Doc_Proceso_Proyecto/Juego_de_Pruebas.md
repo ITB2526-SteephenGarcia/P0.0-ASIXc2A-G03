@@ -1,13 +1,15 @@
 # Juego de pruebas — P.0-ASIXc2A-G03
 
 **Equipo:** ASIXc2A-G03 · **Integrantes:** Taylor Uriña y Steephen Garcia  
-**Entorno:** IsardVDI · **Revisión:** 01/12/2026
+**Entorno:** IsardVDI · **Revisión:** 09/12/2026
 
 ## Objetivo
 
-Validar red, servicios, aplicación, seguridad, auditoría, HTTPS y monitorización. Un resultado esperado no equivale a una prueba ejecutada: la evidencia real debe conservarse aparte y no incluir secretos.
+Validar red, servicios, aplicación, seguridad, auditoría, HTTPS y monitorización.
 
-## Arquitectura
+Un resultado esperado no demuestra por sí solo la ejecución: para la entrega final conviene asociar cada prueba importante con una captura, salida o demostración real.
+
+## Arquitectura de referencia
 
 | Elemento | Dirección / función |
 |---|---|
@@ -39,8 +41,8 @@ Validar red, servicios, aplicación, seguridad, auditoría, HTTPS y monitorizaci
 | PT-009 | Firewall | `ufw status numbered` | reglas coherentes |
 | PT-010 | MySQL negativa | origen no autorizado a 3306 | conexión rechazada |
 | PT-011 | W-NCC servicios | NGINX/PHP-FPM | activos |
-| PT-012 | HTTP→HTTPS | abrir `http://w-ncc...` | redirect 301 a HTTPS |
-| PT-013 | HTTPS | abrir `https://w-ncc...` | login sin aviso en cliente confiado |
+| PT-012 | HTTP→HTTPS | abrir HTTP | redirect 301 a HTTPS |
+| PT-013 | HTTPS | abrir HTTPS | login sin aviso en cliente confiado |
 | PT-014 | TLS | revisar NGINX | TLS 1.2/1.3 |
 | PT-015 | Lector | login y listado | consulta sin CRUD |
 | PT-016 | Permisos | URL admin con lector | HTTP 403 |
@@ -54,57 +56,64 @@ Validar red, servicios, aplicación, seguridad, auditoría, HTTPS y monitorizaci
 | PT-024 | Linux | red/DNS/HTTPS/FTP | acceso autorizado |
 | PT-025 | Auditoría login | login correcto/incorrecto | eventos en `audit_log` |
 | PT-026 | Auditoría CRUD | UPDATE temporal | before/after y cambios |
-| PT-027 | Monitor timer | `systemctl status asix-monitor.timer` | activo, ciclo 5 s |
-| PT-028 | SERVICE_DOWN | detener `inetd` en F-NCC | F-NCC ONLINE + FTP no disponible |
+| PT-027 | Monitor timer | estado del timer | activo, ciclo 5 s |
+| PT-028 | SERVICE_DOWN | detener `inetd` | F-NCC ONLINE + FTP no disponible |
 | PT-029 | Incidencia | mantener FTP caído 2 checks | OPEN + alerta |
 | PT-030 | Recuperación | iniciar `inetd` | RESOLVED tras 2 OK |
-| PT-031 | Email | caída y recuperación controladas | email solo en transiciones |
-| PT-032 | Histórico | observar panel admin | heartbeat/contexto, no cada check indefinidamente |
-| PT-033 | HTTPS monitor | panel | W-NCC HTTPS (443) disponible |
+| PT-031 | Email | caída/recuperación controlada | correo solo en transiciones |
+| PT-032 | Histórico | panel admin | heartbeat/contexto optimizado |
+| PT-033 | HTTPS monitor | panel | W-NCC HTTPS 443 disponible |
 | PT-034 | DNS Windows | resolver con 192.168.20.1 | W-NCC→192.168.10.10 |
 
 ## Prueba controlada de monitorización
 
-Para FTP:
+En F-NCC:
 
 ```bash
 sudo systemctl stop inetd
-sudo ss -lntp | grep :21
 ```
 
-Esperar dos comprobaciones. Después:
+Tras dos fallos debe aparecer `SERVICE_DOWN`.
+
+Recuperación:
 
 ```bash
 sudo systemctl start inetd
+sudo ss -lntp | grep :21
 ```
 
-La prueba debe comprobar diferencia entre máquina y servicio, creación de incidencia y recuperación.
+Tras dos checks correctos debe pasar a `RESOLVED`.
 
-## Evidencias
-
-No publicar:
-
-- passwords;
-- App Password SMTP;
-- claves privadas;
-- dumps reales;
-- hashes sensibles.
-
-Nombrar evidencias por ID, por ejemplo:
+## Evidencias recomendadas
 
 ```text
+PT-005_DHCP-Windows.png
+PT-007_DNS-cliente.png
+PT-009_UFW.png
 PT-013_HTTPS-candado.png
 PT-016_Lector-403.png
+PT-020_MySQL-W-NCC.png
+PT-023_FTP-transferencias.png
+PT-026_Auditoria-update.png
 PT-028_FTP-service-down.png
 PT-030_FTP-recovered.png
 PT-033_Monitor-HTTPS443.png
 ```
 
+## Seguridad de evidencias
+
+No publicar:
+
+- contraseñas;
+- App Password SMTP;
+- claves privadas;
+- tokens;
+- hashes sensibles.
+
 ## Criterios de aceptación
 
-1. Resultado real coincide con esperado.
-2. Existe captura/log identificable.
-3. Los fallos se relacionan con una incidencia o corrección.
-4. Las pruebas destructivas usan datos temporales.
+1. El resultado real coincide con el esperado.
+2. La prueba importante puede demostrarse o dispone de evidencia.
+3. Los fallos se relacionan con una corrección o incidencia.
+4. CRUD usa un registro temporal cuando se hace una prueba.
 5. No se exponen secretos.
-6. Backups no se marcarán como probados hasta disponer de implementación y restore real.
