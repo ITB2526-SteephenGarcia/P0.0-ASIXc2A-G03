@@ -134,8 +134,8 @@ Resultado validado:
 TcpTestSucceeded : True
 ```
 
-<img width="961" height="911" alt="imatge" src="https://github.com/user-attachments/assets/f966266b-f186-4003-b7d2-767102421b6b" />
 
+<img src="(https://github.com/user-attachments/assets/f966266b-f186-4003-b7d2-767102421b6b)" width="550" alt="Acceso HTTPS a W-NCC">
 
 
 ## Seguridad
