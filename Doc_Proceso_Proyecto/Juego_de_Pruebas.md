@@ -86,6 +86,9 @@ Tras dos checks correctos debe pasar a `RESOLVED`.
 
 ## Evidencias recomendadas
 
+Las capturas se registran en el [índice de evidencias](./Evidencias/README.md) y se guardan en la [carpeta de capturas](./Evidencias/Capturas/). El índice distingue pruebas pendientes de resultados validados. Las referencias siguientes son nombres orientativos, no archivos ya subidos.
+
+
 ```text
 PT-005_DHCP-Windows.png
 PT-007_DNS-cliente.png
