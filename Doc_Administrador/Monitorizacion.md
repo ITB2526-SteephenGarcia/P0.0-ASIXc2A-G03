@@ -41,6 +41,7 @@ El servicio ejecuta el worker como `www-data`.
 > **Qué capturar:** estado de `asix-monitor.timer` activo junto a su próxima ejecución mediante `systemctl list-timers`. Esta captura demuestra la automatización real mediante systemd.
 >
 > **Archivo previsto:** `PT-027_Timer_Monitor.png`. **Estado:** pendiente de evidencia actual.
+<img width="960" height="951" alt="imatge" src="https://github.com/user-attachments/assets/7cf2cc47-cecf-4cab-a5cb-1bc95471cb17" />
 
 
 ## Equipos supervisados
