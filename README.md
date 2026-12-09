@@ -329,6 +329,7 @@ README.md
 - [Servicios](./Doc_Administrador/Servicios.md)
 - [Estado de entrega 09/12](./Doc_Proceso_Proyecto/Estado_Actual.md)
 - [Juego de pruebas](./Doc_Proceso_Proyecto/Juego_de_Pruebas.md)
+- [Evidencias de pruebas (índice y capturas)](./Doc_Proceso_Proyecto/Evidencias/README.md)
 - [Riesgos inherentes y prevención](./Doc_Proceso_Proyecto/Planificacion_Recursos_Riesgos.md#9-riesgos-inherentes-prevencion-y-medios-necesarios)
 - [Checklist de demo 09/12](./Doc_Proceso_Proyecto/Checklist_Demo_09_12_26.md)
 - [Manual de uso](./Doc_Usuario/Manual_Uso.md)
