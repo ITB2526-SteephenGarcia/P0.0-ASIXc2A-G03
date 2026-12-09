@@ -1,5 +1,8 @@
 # **Sprint 2 - 23/11/2026**
 
+
+> 📚 **Nota de archivo histórico:** las indicaciones originales «📷 Añadir captura» reflejan evidencias previstas en este sprint. **No se recrearán hoy como si fueran fotografías de aquella fecha.** Las comprobaciones actuales se documentan, con su fecha real, en los [manuales técnicos y el plan de evidencias](./Evidencias/README.md).
+
 **Integrantes:** Taylor Uriña y Steephen Garcia  
 **Sprint:** Sprint 2  
 **Fecha:** 23/11/2026
