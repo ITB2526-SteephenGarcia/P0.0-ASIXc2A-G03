@@ -43,6 +43,13 @@ asix3jyt.local
 
 R-NCC resuelve W-NCC como `192.168.10.10`. Los clientes deben utilizar `192.168.20.1` como DNS.
 
+> 📸 **EVIDENCIA PENDIENTE — DNS y parámetros del cliente (PT-005/PT-007/PT-034).**
+>
+> **Qué capturar:** PowerShell de Windows mostrando el DNS realmente configurado en la interfaz de Intranet y `nslookup w-ncc.asix3jyt.local` con respuesta `192.168.10.10`. Es más útil que una captura de ping.
+>
+> **Archivo previsto:** `PT-007_DNS_Windows.png`. **Estado:** pendiente de comprobación y captura actual.
+
+
 ## DHCP
 
 El cliente Windows validó configuración dentro de `192.168.20.0/24`, con gateway y DNS en `192.168.20.1`.
