@@ -1,5 +1,8 @@
 # **MVP 1 - Infraestructura básica funcional**
 
+
+> 📚 **Nota de archivo histórico:** las indicaciones originales «📷 Añadir captura» reflejan evidencias previstas en este sprint. **No se recrearán hoy como si fueran fotografías de aquella fecha.** Las comprobaciones actuales se documentan, con su fecha real, en los [manuales técnicos y el plan de evidencias](./Evidencias/README.md).
+
 ## **Objetivo del MVP**
 
 El objetivo de este primer MVP es demostrar que la infraestructura básica del proyecto ya está desplegada y que los principales equipos pueden comunicarse correctamente entre ellos.
