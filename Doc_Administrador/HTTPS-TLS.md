@@ -136,6 +136,13 @@ TcpTestSucceeded : True
 
 Firefox carga la aplicación mediante HTTPS con el certificado aceptado.
 
+> 📸 **EVIDENCIA PENDIENTE — HTTPS y certificado confiado (PT-013/PT-014).**
+>
+> **Qué capturar:** Firefox con la URL `https://w-ncc.asix3jyt.local`, conexión segura y, si es posible, detalles del certificado emitido para W-NCC por `ASIX G03 Internal CA`. No incluir contraseñas ni sesiones sensibles.
+>
+> **Archivo previsto:** `PT-013_HTTPS_Firefox.png`. **Estado:** pendiente de captura actual.
+
+
 ## Seguridad
 
 Nunca versionar:
