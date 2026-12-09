@@ -1,4 +1,7 @@
-ww# **Sprint 1 - 14/10/2026**
+# **Sprint 1 - 14/10/2026**
+
+
+> 📚 **Nota de archivo histórico:** las indicaciones originales «📷 Añadir captura» reflejan evidencias previstas en este sprint. **No se recrearán hoy como si fueran fotografías de aquella fecha.** Las comprobaciones actuales se documentan, con su fecha real, en los [manuales técnicos y el plan de evidencias](./Evidencias/README.md).
 
 **Integrantes:** Taylor Uriña y Steephen Garcia
 **Sprint:** Sprint 1
