@@ -168,6 +168,13 @@ No se publican credenciales.
 
 La interfaz utiliza paginación y una tabla compacta.
 
+> 📸 **EVIDENCIA PENDIENTE — CRUD administrativo (PT-017/PT-018).**
+>
+> **Qué capturar:** vista de equipamientos iniciada con el rol administrador, mostrando las acciones disponibles y el resultado de una modificación sobre **un registro de prueba**. La captura debe demostrar funcionamiento, no solo el diseño de la página.
+>
+> **Archivo previsto:** `PT-018_CRUD_Admin.png`. **Estado:** pendiente de evidencia actual.
+
+
 ## 9. Auditoría
 
 Tabla:
@@ -188,6 +195,13 @@ DELETE
 ```
 
 Los UPDATE pueden conservar el estado anterior y posterior. No se registran contraseñas ni hashes.
+
+> 📸 **EVIDENCIA PENDIENTE — Auditoría de modificaciones (PT-026).**
+>
+> **Qué capturar:** pantalla `/audit/` mostrando un evento `UPDATE`, usuario y campos modificados con valor anterior/posterior. Utilizar un registro de prueba y evitar datos privados.
+>
+> **Archivo previsto:** `PT-026_Auditoria_Update.png`. **Estado:** pendiente de evidencia actual.
+
 
 ## 10. Monitorización
 
