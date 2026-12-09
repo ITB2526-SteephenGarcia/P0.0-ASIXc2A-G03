@@ -35,6 +35,13 @@ sudo systemctl start inetd
 
 Los clientes de Intranet llegan a F-NCC a través de R-NCC.
 
+> 📸 **EVIDENCIA PENDIENTE — Transferencia FTP real (PT-022/PT-023).**
+>
+> **Qué capturar:** desde Windows, una sesión FTP con listado y transferencia de un **archivo de prueba** (`put` y/o `get`), mostrando el resultado. No mostrar credenciales ni datos de usuarios.
+>
+> **Archivo previsto:** `PT-023_Transferencia_FTP.png`. **Estado:** pendiente de captura actual.
+
+
 ## Monitorización
 
 W-NCC comprueba:
