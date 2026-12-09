@@ -12,6 +12,7 @@ Esta carpeta recoge la evolución cronológica de **P.0-ASIXc2A-G03**.
 - [Estudio previo](./Estudio_Previo_Tecnologias.md)
 - [Planificación, recursos y riesgos](./Planificacion_Recursos_Riesgos.md)
 - [Juego de pruebas](./Juego_de_Pruebas.md)
+- [Plan de evidencias actuales](./Evidencias/README.md) — capturas esenciales integradas en la documentación técnica; no se recrean capturas de sprints antiguos.
 - [Evidencias del juego de pruebas](./Evidencias/README.md)
 - [Estado de entrega 09/12](./Estado_Actual.md)
 - [Checklist de demo](./Checklist_Demo_09_12_26.md)
