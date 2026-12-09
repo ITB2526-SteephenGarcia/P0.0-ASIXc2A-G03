@@ -84,24 +84,13 @@ sudo ss -lntp | grep :21
 
 Tras dos checks correctos debe pasar a `RESOLVED`.
 
-## Evidencias recomendadas
+## Evidencias prioritarias y documentos
 
-Las capturas se registran en el [índice de evidencias](./Evidencias/README.md) y se guardan en la [carpeta de capturas](./Evidencias/Capturas/). El índice distingue pruebas pendientes de resultados validados. Las referencias siguientes son nombres orientativos, no archivos ya subidos.
+La documentación vigente incluye el marcador **📸 EVIDENCIA PENDIENTE** solamente donde una captura aporta valor real. La imagen se inserta en el documento técnico correspondiente al servicio: R-NCC, B-NCC, HTTPS, monitorización, seguridad, etc.
 
+El [índice único de evidencias](./Evidencias/README.md) permite localizar cada prueba, archivo y documento. Las capturas se almacenan en [Evidencias/Capturas](./Evidencias/Capturas/) y se enlazan desde los apartados técnicos.
 
-```text
-PT-005_DHCP-Windows.png
-PT-007_DNS-cliente.png
-PT-009_UFW.png
-PT-013_HTTPS-candado.png
-PT-016_Lector-403.png
-PT-020_MySQL-W-NCC.png
-PT-023_FTP-transferencias.png
-PT-026_Auditoria-update.png
-PT-028_FTP-service-down.png
-PT-030_FTP-recovered.png
-PT-033_Monitor-HTTPS443.png
-```
+**No se necesitan 34 capturas para 34 casos de prueba.** Una imagen puede justificar varios casos si muestra claramente los resultados. No se rehacen capturas históricas de Sprint 1 o Sprint 2 para aparentar que fueron tomadas entonces.
 
 ## Seguridad de evidencias
 
