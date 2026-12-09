@@ -149,6 +149,13 @@ Test-NetConnection 192.168.10.10 -Port 443
 
 El resultado validado fue `TcpTestSucceeded : True`.
 
+> 📸 **EVIDENCIA PENDIENTE — Política de acceso (PT-009).**
+>
+> **Qué capturar:** salida real de `sudo ufw status numbered` en R-NCC mostrando las reglas de forwarding específicas a W-NCC:443 y F-NCC:21. No hace falta fotografiar cada regla de cada máquina.
+>
+> **Archivo previsto:** `PT-009_Firewall_RNCC.png`. **Estado:** pendiente de captura actual.
+
+
 ## 14. Principios aplicados
 
 - mínimo privilegio;
