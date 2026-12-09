@@ -36,6 +36,13 @@ AccuracySec=1s
 
 El servicio ejecuta el worker como `www-data`.
 
+> 📸 **EVIDENCIA PENDIENTE — Monitorización independiente del navegador (PT-027).**
+>
+> **Qué capturar:** estado de `asix-monitor.timer` activo junto a su próxima ejecución mediante `systemctl list-timers`. Esta captura demuestra la automatización real mediante systemd.
+>
+> **Archivo previsto:** `PT-027_Timer_Monitor.png`. **Estado:** pendiente de evidencia actual.
+
+
 ## Equipos supervisados
 
 | Equipo | IP | Servicio |
@@ -98,6 +105,13 @@ La página actualiza cada 5 s:
 - muestras recientes.
 
 Las nuevas muestras del panel admin se incorporan mediante JavaScript con una animación visual discreta.
+
+> 📸 **EVIDENCIA PENDIENTE — Panel de disponibilidad (PT-032/PT-033).**
+>
+> **Qué capturar:** `https://w-ncc.asix3jyt.local/monitoring.php` con las tarjetas de estado, **W-NCC HTTPS (443)** y el histórico técnico. Una sola imagen bien encuadrada puede justificar varios casos de prueba.
+>
+> **Archivo previsto:** `PT-033_Panel_Monitor_HTTPS.png`. **Estado:** pendiente de evidencia actual.
+
 
 ## Prueba controlada
 
