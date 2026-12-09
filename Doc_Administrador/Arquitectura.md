@@ -34,6 +34,13 @@ La infraestructura de **P.0-ASIXc2A-G03** está segmentada para separar usuarios
 
 Esto reduce exposición y obliga a que el acceso a datos pase por la capa web.
 
+> 📸 **EVIDENCIA PENDIENTE — Segmentación real y backend privado.**
+>
+> **Qué capturar:** configuración de interfaces de W-NCC (DMZ `192.168.10.10` y backend `192.168.30.1`) y B-NCC (`192.168.30.10`), preferiblemente desde IsardVDI o con la salida real de `ip -br -4 addr`. La prueba debe mostrar que **B-NCC no está conectado a R-NCC**.
+>
+> **Archivo previsto:** [`PT-001_Arquitectura_Backend.png`](../Doc_Proceso_Proyecto/Evidencias/Capturas/). **Estado:** pendiente de evidencia actual.
+
+
 ## 4. Redes
 
 ### DMZ — `192.168.10.0/24`
