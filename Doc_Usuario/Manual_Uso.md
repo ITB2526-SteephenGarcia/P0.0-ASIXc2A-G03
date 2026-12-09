@@ -64,6 +64,13 @@ Las operaciones de escritura requieren rol admin.
 
 La aplicación protege también las URLs del servidor. Un lector que intente acceder directamente a una ruta administrativa recibe HTTP 403.
 
+> 📸 **EVIDENCIA PENDIENTE — Restricción real del rol lector (PT-015/PT-016).**
+>
+> **Qué capturar:** una URL administrativa abierta con sesión de lector que devuelva **403 Forbidden**. Debe quedar claro que el servidor deniega el acceso, no solo que se oculta el botón de edición. No mostrar contraseñas.
+>
+> **Archivo previsto:** `PT-016_Acceso_403.png`. **Estado:** pendiente de evidencia actual.
+
+
 ## 8. Monitorización
 
 La pantalla de monitorización muestra:
