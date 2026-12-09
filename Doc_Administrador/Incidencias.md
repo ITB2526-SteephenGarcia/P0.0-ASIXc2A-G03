@@ -109,6 +109,19 @@ sudo ss -lntp | grep :21
 sudo systemctl start inetd
 ```
 
+> 📸 **EVIDENCIAS PENDIENTES — Incidencia y recuperación FTP (PT-028/PT-029/PT-030).**
+>
+> **Qué capturar (1):** panel mostrando F-NCC **ONLINE** pero servicio FTP 21 **NO DISPONIBLE**, con incidencia `SERVICE_DOWN` activa.
+>
+> **Archivo previsto:** `PT-029_Incidencia_FTP.png`.
+>
+> **Qué capturar (2):** panel o histórico de incidencias mostrando la **recuperación RESOLVED** de ese mismo evento tras restaurar `inetd.service`.
+>
+> **Archivo previsto:** `PT-030_Recuperacion_FTP.png`.
+>
+> **Estado:** pendiente de pruebas/capturas actuales; si hay histórico de una prueba ya realizada, se puede demostrar desde allí sin provocar otra caída innecesaria.
+
+
 ## 11. Diferencia entre incidencia y muestra
 
 Una **muestra** es una medición individual del monitor.
