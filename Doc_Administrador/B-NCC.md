@@ -16,6 +16,13 @@ W-NCC 192.168.30.1 -> B-NCC 192.168.30.10
 
 B-NCC no está conectado directamente a R-NCC.
 
+> 📸 **EVIDENCIA PENDIENTE — Conexión MySQL solo por el backend (PT-020/PT-021).**
+>
+> **Qué capturar:** en W-NCC una consulta SQL de solo lectura que demuestre la conexión a `192.168.30.10` y el número de registros, sin mostrar contraseñas ni ficheros de configuración. Si se aporta evidencia del aislamiento, mostrar la interfaz privada de B-NCC.
+>
+> **Archivo previsto:** `PT-020_MySQL_Backend.png`. **Estado:** pendiente de captura actual.
+
+
 ## MySQL
 
 Puerto:
