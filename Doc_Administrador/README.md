@@ -17,6 +17,7 @@ Documentación técnica del proyecto **P.0-ASIXc2A-G03**.
 - [Monitorización](./Monitorizacion.md)
 - [Incidencias](./Incidencias.md)
 - [Mantenimiento](./Mantenimiento.md)
+- [Backups y restauración — política propuesta](./Backups_y_Restauracion.md)
 - [Instalación](./Instalacion.md)
 
 ## Estado
